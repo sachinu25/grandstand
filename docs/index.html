@@ -57,15 +57,50 @@ footer{padding:36px 0 60px;color:var(--ink-3);font-size:13px;border-top:1px soli
 .table-wrap,.scroll-table{overflow:auto}
 :focus-visible{outline:3px solid #1d5fae;outline-offset:3px}
 @media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.grid3,.grid2,.qa{grid-template-columns:1fr}nav.top a:not(.btn){display:none}}
+/* Compact project index with the same evidence and live calculations. */
+:root{--ink:#202b27;--ink-2:#45524d;--ink-3:#53605a;--line:#d8dfdc;--canvas:#fff;--surface:#fff;--accent:#205d4d;--accent-2:#e9f0ec}
+body{font:15px/1.65 "Segoe UI",Arial,sans-serif}
+nav.top{background:#fff;backdrop-filter:none}
+nav.top .wrap{height:54px;gap:15px}
+nav.top b{font-size:17px}
+nav.top a:not(.btn){color:var(--ink-2)}
+header.hero{padding:35px 0 26px;background:#fff}
+.eyebrow{color:var(--ink-2);font-size:13px;letter-spacing:0;text-transform:none;font-weight:550}
+h1{font-size:clamp(36px,5vw,52px);margin:.12em 0 .24em;letter-spacing:-.025em}
+.hero p.lead{font-size:17px;margin:0 0 17px;max-width:68ch}
+.btn{padding:8px 12px;border:1px solid var(--accent);border-radius:5px;font-size:14px}
+.btn.ghost{border:1px solid var(--line);background:white}
+.cta{gap:8px}
+.stats{border:1px solid var(--line);background:var(--line);border-radius:5px;overflow:hidden;gap:1px;margin-top:24px}
+.stat{border:0;border-radius:0;padding:10px 14px}
+.stat b{font-size:22px;letter-spacing:0}
+.tag,.pill{border-radius:4px}
+.tag::before{display:none}
+section{padding:26px 0}
+section h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.015em}
+section .intro{font-size:15px}
+.grid2,.grid3,.qa{gap:16px;margin-top:13px}
+.card{border:0;border-radius:0;border-top:1px solid var(--line);padding:12px 0}
+.card h3{font-size:16px}
+.table-wrap,.scroll-table{border:1px solid var(--line);border-radius:5px}
+table{border:0;border-radius:0}
+th{background:#f2f5f3;text-transform:none;letter-spacing:0;color:var(--ink-2)}
+th,td{padding:8px 11px;border-color:var(--line)}
+.arch svg{border-radius:5px}
+ol.steps{gap:0;margin-top:9px;list-style:decimal;padding-left:1.55rem}
+ol.steps li{padding:9px 0;border:0;border-bottom:1px solid var(--line);border-radius:0}
+ol.steps li::before{content:none}
+footer{padding:20px 0 32px}
+@media(max-width:640px){.wrap{padding-inline:16px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 
 <nav class="top"><div class="wrap"><b>GranDStand</b><a href="#decision">Decision</a><a href="#architecture">Architecture</a><a href="#results">Results</a><a href="#defence">Defence</a><a href="#demo">Demo</a><a class="btn" href="GranDStand_Prototype_v5.html#executive-overview">Open prototype</a></div></nav>
 
 <header class="hero"><div class="wrap">
- <div class="eyebrow">TrenDSetter 5.0 · Spice &amp; Confectionery Distribution Optimisation · GranDStand round</div>
- <h1>Make the stock decision. See the trade-off.</h1>
- <p class="lead">One offline tool for the regional head's four decisions: replenishment under credit and storage limits, shortage fulfilment from authorised neighbours, scheme pass-through and territory exceptions. Source records, simulations and typed assumptions are labelled throughout. Start with a four-case shortage, then test whether a credit cut changes orders, fill and stock.</p>
- <div class="cta"><a class="btn" href="GranDStand_Prototype_v5.html#executive-overview">Start the guided demo →</a><a class="btn ghost" href="GranDStand_Prototype_v5.html#constraint-lab">Change a constraint live</a><a class="btn ghost" href="GranDStand_Prototype_v5.html#presenter-mode">Open presenter</a><a class="btn ghost" href="GranDStand_Prototype_v5.html#system-health">Verify the build</a></div>
+ <div class="eyebrow">TrenDSetter 5.0 · Distribution case prototype</div>
+ <h1>GranDStand</h1>
+ <p class="lead">Review retailer shortages, check distributor stock and test how a change in credit affects orders. The guided demo walks through a four-case shortage from stock confirmation to receipt.</p>
+ <div class="cta"><a class="btn" href="GranDStand_Prototype_v5.html#executive-overview">Start the guided demo →</a><a class="btn ghost" href="GranDStand_Prototype_v5.html#constraint-lab">Constraint Lab</a><a class="btn ghost" href="GranDStand_Prototype_v5.html#presenter-mode">Presenter</a><a class="btn ghost" href="GranDStand_Prototype_v5.html#system-health">System Health</a></div>
  <div class="stats" id="stats"></div>
  <p class="live-note"><span class="tag t-source">Source data</span> Issued synthetic workbook, SHA-256 <code id="sha"></code>. These figures reconcile with the case brief exactly.</p>
 </div></header>
@@ -75,15 +110,15 @@ footer{padding:36px 0 60px;color:var(--ink-3);font-size:13px;border-top:1px soli
  <h2>Improve availability without buying it with stock</h2>
  <p class="intro">The brief sets two targets that pull against each other: at least 15% less average weekly closing stock, and case fill of at least 97%. Both must hold within distributor credit, storage, vehicle, shelf-life and order-multiple limits, with territory rights and scheme obligations under accountable control. The pilot must cost at most ₹8 lakh, and year one at most ₹18 lakh.</p>
  <div class="grid3">
-  <div class="card"><span class="tag t-replay">Simulation on source data</span><h3>Rules where rules suffice</h3><p>The replenishment rule orders up to forecast plus safety stock. It honours credit headroom, storage room, shelf life, the 2-case multiple and vehicle part-loads. When funds are short, credit goes first to the SKUs with the least cover.</p></div>
-  <div class="card"><span class="tag t-live">AI, with a fallback</span><h3>AI only where it pays</h3><p>The demand forecast (SES / SBA for intermittent cells) is the one AI component. Switch it off and a 4-week average takes over. Every rule, constraint and workflow keeps running.</p></div>
-  <div class="card"><span class="tag t-scenario">Human approval</span><h3>People own the exceptions</h3><p>Territory exceptions, scheme credits (two finance reviews) and dispute closure (retailer acknowledgement) need an accountable person. Model outputs stay advisory.</p></div>
+  <div class="card"><span class="tag t-replay">Simulation on source data</span><h3>Replenishment rules</h3><p>The replenishment rule orders up to forecast plus safety stock. It honours credit headroom, storage room, shelf life, the 2-case multiple and vehicle part-loads. When funds are short, credit goes first to the SKUs with the least cover.</p></div>
+  <div class="card"><span class="tag t-live">AI, with a fallback</span><h3>Demand forecast</h3><p>The demand forecast (SES / SBA for intermittent cells) is the one AI component. Switch it off and a 4-week average takes over. Every rule, constraint and workflow keeps running.</p></div>
+  <div class="card"><span class="tag t-scenario">Human approval</span><h3>Approvals</h3><p>Territory exceptions, scheme credits (two finance reviews) and dispute closure (retailer acknowledgement) need an accountable person. Model outputs stay advisory.</p></div>
  </div>
 </div></section>
 
 <section id="architecture" class="arch"><div class="wrap">
  <div class="eyebrow">Technical architecture</div>
- <h2>From workbook to audited operator action</h2>
+ <h2>Data and system design</h2>
  <p class="intro">Reproducible Python extraction feeds fingerprinted datasets. Pure, tested browser engines sit between those datasets and the operator screens. The practice reservation ledger uses atomic transactions and audit entries. System Health cross-checks the replay against the Python reference and verifies the running browser ledger.</p>
  <svg viewBox="0 0 1100 430" role="img" aria-label="GranDStand architecture: workbook to Python pipeline to fingerprinted datasets to browser engines to operator screens, with ledger, audit and self-test loop">
   <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6f8a83"/></marker></defs>
@@ -106,12 +141,12 @@ footer{padding:36px 0 60px;color:var(--ink-3);font-size:13px;border-top:1px soli
 
 <section id="results"><div class="wrap">
  <div class="eyebrow">Results · before and after</div>
- <h2>Same orders, same starting stock, four held-out weeks</h2>
+ <h2>Results on the same orders and starting stock</h2>
  <p class="intro">Each policy starts week 23 with the same recorded ₹944.74 lakh opening stock and faces the same observed retailer requests. <span class="tag t-replay">Simulation</span> Two design choices looked at this window, so it is not a clean holdout. The day-90 pilot decides.</p>
  <div id="before-after"></div>
  <div class="grid2">
-  <div class="card"><h3>What the evidence supports</h3><p id="supports"></p></div>
-  <div class="card"><h3>What it does not support</h3><p id="not-supports"></p></div>
+  <div class="card"><h3>Routing results</h3><p id="supports"></p></div>
+  <div class="card"><h3>Stock target</h3><p id="not-supports"></p></div>
  </div>
  <h3 style="margin-top:34px">How the prototype evolved</h3>
  <div class="table-wrap"><table><thead><tr><th>Decision</th><th>v3</th><th>v4</th><th>v5</th></tr></thead><tbody>
@@ -123,7 +158,7 @@ footer{padding:36px 0 60px;color:var(--ink-3);font-size:13px;border-top:1px soli
 
 <section id="innovation"><div class="wrap">
  <div class="eyebrow">Innovation highlights</div>
- <h2>What is new, and why it changes a decision</h2>
+ <h2>Replay, uploads and investment</h2>
  <div class="grid3">
   <div class="card"><span class="tag t-replay">Training replay</span><h3>Stock savings with service checks</h3><p id="k-policy">Evaluating the training grid…</p></div>
   <div class="card"><span class="tag t-source">Issued upload log</span><h3>Retry without inflating sales</h3><p>Disconnect, queue invoice events and reconnect in Integration Replay. Retried events keep the original ID. Historic approval dates govern who can supply a boundary outlet.</p></div>
@@ -133,14 +168,14 @@ footer{padding:36px 0 60px;color:var(--ink-3);font-size:13px;border-top:1px soli
 
 <section id="defence"><div class="wrap">
  <div class="eyebrow">Questions to prepare to defend</div>
- <h2>Answers computed now, in this page</h2>
+ <h2>Questions about the results</h2>
  <p class="intro"><span class="tag t-live">Live</span> The figures below come from the same engine and data as the prototype, recomputed when this page loads.</p>
  <div class="qa" id="qa"></div>
 </div></section>
 
 <section id="demo"><div class="wrap">
  <div class="eyebrow">Demonstration workflow · about 6 minutes</div>
- <h2>One operator workflow, end to end</h2>
+ <h2>Demo walkthrough</h2>
  <ol class="steps">
   <li><b>Open the shortage <span class="pill">1 min</span></b><small>In <a href="GranDStand_Prototype_v5.html#executive-overview">Executive Overview</a>, choose Start guided demo. IL058388 has four missing cases. Confirm D024's limited count and inspect committed and protected stock.</small></li>
   <li><b>Reserve, dispatch and receive <span class="pill">1 min</span></b><small>Complete the guide. Two cases arrive and two remain unfilled. For the independent stock race, use Start guided stock-conflict demo, reserve four for IL058388 and attempt the same pool for IL061523.</small></li>
@@ -152,7 +187,7 @@ footer{padding:36px 0 60px;color:var(--ink-3);font-size:13px;border-top:1px soli
 </div></section>
 
 <section id="limits"><div class="wrap">
- <div class="eyebrow">Limitations and future scope</div>
+ 
  <h2>Evidence limits and pilot checks</h2>
  <div class="grid2">
   <div class="card"><h3>Limitations</h3><ul class="limits">
@@ -174,7 +209,7 @@ footer{padding:36px 0 60px;color:var(--ink-3);font-size:13px;border-top:1px soli
 
 <footer><div class="wrap">GranDStand · TrenDSetter 5.0 case · synthetic organiser data. Figures are dataset results, not DS Group results or industry benchmarks. Build <span id="build"></span>. See the <a href="verification.html#testing">test report</a> and <a href="verification.html#changes">changelog</a>.</div></footer>
 
-<script>window.GRAND_BUILD={"version": "5.1.1", "built": "2026-12-01 12:10:12 UTC"};const evidence={
+<script>window.GRAND_BUILD={"version": "5.1.2", "built": "2026-12-01 12:53:24 UTC"};const evidence={
   "workbook": "6af188f30a999_ai_analytics_case_1_data.xlsx",
   "validation_week_range": [
     23,

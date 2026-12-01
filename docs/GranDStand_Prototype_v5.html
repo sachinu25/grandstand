@@ -246,6 +246,115 @@ canvas{max-width:100%}
  .gs-slide-chart ul{gap:5px}
  .gs-present-slide td,.gs-present-slide th{padding-block:6px}
 }
+/* Plain workbench layout for the v5 prototype. */
+:root{
+ --ink:#202b27;--ink-2:#45524d;--ink-3:#53605a;--surface:#fff;--canvas:#f5f6f6;
+ --line:#d8dfdc;--accent:#205d4d;--accent-2:#e9f0ec;--radius:6px;--shadow:none;
+ --workbench-nav:#fff;--workbench-selected:#e8f0eb;--workbench-table:#f2f5f3;
+ --workbench-input:#a9b6af;--gs-guide-bg:#fff;--gs-guide-border:#d8dfdc;
+}
+:root[data-theme=dark]{
+ --ink:#e9efed;--ink-2:#c0cec8;--ink-3:#b1c0b9;--surface:#202826;--canvas:#161c1a;
+ --line:#46534d;--accent:#a9d8c7;--accent-2:#2b3933;
+ --workbench-nav:#1d2522;--workbench-selected:#31433b;--workbench-table:#26322d;
+ --workbench-input:#65766f;--gs-guide-bg:#202826;--gs-guide-border:#46534d;
+}
+body{font:15px/1.55 "Segoe UI",Arial,sans-serif}
+body>header{display:none}
+main{max-width:1470px;padding:18px 30px 34px}
+h1{font:650 clamp(25px,2.5vw,34px)/1.2 "Segoe UI",Arial,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+h2{font:650 19px/1.3 "Segoe UI",Arial,sans-serif;margin-top:0}
+main section{border-radius:6px;padding:17px 19px;box-shadow:none}
+small,.lede,.metric-caption,.network-status{color:var(--ink-2)}
+.lede{font-size:13px}
+.scroll{border-radius:0}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line)}
+th,[data-theme=dark] th{background:var(--workbench-table);color:var(--ink-2);font-weight:650}
+:is(input,select,button){border-radius:5px}
+:is(input,select):not([type=range],[type=checkbox],[type=radio]){border-color:var(--workbench-input)}
+button{font-weight:550}
+button.secondary{color:var(--ink);border-color:var(--workbench-input);background:var(--surface)}
+button.secondary:hover{background:var(--accent-2)}
+button:not(.secondary,.chip,.gs-legend-btn,.gs-toast-close,#sidebar button,.search-results button){background:#205d4d;border-color:#205d4d}
+[data-theme=dark] button:not(.secondary,.chip,.gs-legend-btn,.gs-toast-close,#sidebar button,.search-results button){background:var(--gs-primary);border-color:var(--gs-primary)}
+button:active{transform:none}
+#sidebar,[data-theme=dark] #sidebar{
+ background:var(--workbench-nav);color:var(--ink);border-inline-end:1px solid var(--line);padding:18px 11px
+}
+#sidebar .wordmark{padding:2px 8px 15px;font-size:22px;letter-spacing:-.02em;font-weight:650}
+#sidebar .wordmark small{margin-top:2px;color:var(--ink-2);font-size:12px}
+#sidebar .gs-nav-group{
+ color:var(--ink-2);font-size:12px;letter-spacing:0;text-transform:none;padding:13px 8px 4px
+}
+#sidebar button,[data-theme=dark] #sidebar button{
+ background:transparent;color:var(--ink);margin:1px 0;padding:6px 8px;border-radius:4px;
+ font-size:13px;box-shadow:none;text-wrap:wrap
+}
+#sidebar button:hover,#sidebar button.selected,[data-theme=dark] #sidebar button:hover,[data-theme=dark] #sidebar button.selected{
+ background:var(--workbench-selected);color:var(--ink)
+}
+#sidebar button.selected{font-weight:650;box-shadow:inset 2px 0 var(--accent)}
+#sidebar a,#sidebar a.gs-present-link{color:var(--accent);margin:13px 8px;font-weight:500}
+.workspace-top{column-gap:12px;row-gap:10px;padding:0 0 14px;margin-bottom:19px}
+.workspace-top>div:nth-child(3) small{font-size:11px}
+.gs-workspace-actions{gap:5px}
+.gs-workspace-actions button{font-size:12px;padding:6px 8px;min-height:34px}
+@media(min-width:1200px){
+ .workspace-top{grid-template-columns:minmax(235px,1fr) auto auto;align-items:center}
+ .workspace-top>.toolbar-search{grid-row:1;grid-column:1}
+ .workspace-top>div:nth-child(3){grid-row:1;grid-column:3}
+ .gs-workspace-actions{grid-row:1;grid-column:2}
+}
+.workspace-top>.toolbar-search input{padding:7px 10px}
+#judge-guide{padding:12px 15px;border-radius:5px}
+.guide-launch strong{font-size:15px}.guide-launch small{margin-top:1px}
+.guide-progress{border-bottom:1px solid var(--line);gap:6px;margin:9px 0}
+.guide-progress li,[data-theme=dark] .guide-progress li,
+.guide-progress li.done,[data-theme=dark] .guide-progress li.done{
+ color:var(--ink-2);border-radius:0;background:none;padding:6px 8px;border-bottom:2px solid transparent
+}
+.guide-progress li.active,[data-theme=dark] .guide-progress li.active{
+ color:var(--accent);background:none;border-bottom-color:var(--accent);font-weight:650
+}
+#judge-guide h2{font-size:22px;margin:9px 0 5px}
+.gs-provenance{margin:0 0 9px;gap:5px;min-height:23px}
+.gs-provenance .gs-badge,[data-theme=dark] .gs-provenance .gs-badge{
+ color:var(--ink-2);font-weight:500;background:none;border:0;border-radius:0;padding:0 7px 0 0;
+ border-right:1px solid var(--line)
+}
+.gs-provenance .gs-badge::before{display:none}
+.gs-legend-btn{color:var(--accent)}
+.gs-legend,.gs-palette,.gs-slide-chart,.gs-slide-metrics div{border-radius:6px}
+.metrics,#judge-guide .guide-facts .metrics{
+ gap:1px;background:var(--line);border:1px solid var(--line);border-radius:5px;overflow:hidden
+}
+.metrics article,#judge-guide .guide-facts .metrics article{
+ background:var(--surface);border:0;border-radius:0;padding:11px 13px;box-shadow:none;min-width:0
+}
+.metrics small{font-size:12px}
+.metrics strong,#judge-guide .guide-facts .metrics strong{
+ font-size:22px;letter-spacing:0;margin-top:3px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere
+}
+main .priority-order,[data-theme=dark] main .priority-order{
+ background:var(--surface);border:1px solid var(--line);border-inline-start:3px solid var(--accent);align-items:center
+}
+.priority-order h2{margin:0 0 5px;font-size:20px}
+.priority-order p{margin:5px 0 7px}
+.priority-number{font-size:42px;font-weight:650;min-width:90px;color:var(--ink)}
+.pill,.chip{border-radius:4px}
+.chart-box,.order-card,.workflow-lane{border-radius:5px}
+@media(max-width:950px){
+ #sidebar,[data-theme=dark] #sidebar{border-inline-end:0;border-bottom:1px solid var(--line);padding:7px 9px}
+ #sidebar button{margin:0;white-space:nowrap}
+ main{padding:15px 16px 30px}
+}
+@media(max-width:640px){
+ main section{padding:13px}
+ .workspace-top>.toolbar-search{order:-2;min-width:0}
+ .workspace-top>div:nth-child(3){order:-1}
+ .priority-number{font-size:32px}
+ .gs-workspace-actions kbd{display:none}
+}
 </style>
 <header><strong>Distribution Desk</strong><nav><a href="#replay">Replay evidence</a><a href="Distribution_Desk_Organiser_Data.html">Full analytics desk ↗</a></nav></header><main><h1>Resolve a retail shortage</h1><p>Use a neighbouring authorised distributor to cover missing cases. Each practice run shares donor stock across its requests. Counts, commitments, costs and delivery times below are judge-entered scenario inputs.</p>
 <section><label>Workbook invoice line<select id="line"></select></label><p id="trace"></p><small id="source"></small></section>
@@ -295,7 +404,7 @@ root.addEventListener("offline",()=>{write("warn","Network offline","App continu
 root.addEventListener("online",()=>write("info","Network online",""));
 root.GrandLog=GrandLog;root.GrandToast=toast;
 })(globalThis);
-</script><script>window.GRAND_BUILD={"version": "5.1.1", "built": "2026-12-01 12:10:12 UTC", "modules": ["app_core.js", "allocation.js", "network.js", "advanced.js", "operations.js", "chart_support_v5.js", "portfolio.json", "portfolio.js", "decisions.js", "case_data.json", "scheme_controls.js", "case_workspace.js", "batch_context.js", "credit_data.json", "credit_engine_v5.js", "credit_workspace.js", "guided_demo_v5.js", "credit_expected.json", "selftest.js", "shell.js", "constraint_lab_v5.js", "health_v5.js", "policy_training.json", "policy_optimiser.js", "policy_selftest.js", "policy_workspace.js", "event_source.json", "event_ledger.js", "event_selftest.js", "event_workspace.js", "investment_source.json", "investment_engine.js", "investment_selftest.js", "investment_workspace.js", "triage_source.json", "triage_engine.js", "triage_selftest.js", "triage_workspace.js", "risk_engine.js", "risk_selftest.js", "risk_workspace.js", "pilot_gate.js", "pilot_selftest.js", "pilot_workspace.js", "invoice_catalog.json", "invoice_catalog.js", "phase_g_selftest.js", "presenter_v5.js", "phase_g_ui.js"], "bytes": 5676080};</script><script>const evidence={
+</script><script>window.GRAND_BUILD={"version": "5.1.2", "built": "2026-12-01 12:53:24 UTC", "modules": ["app_core.js", "allocation.js", "network.js", "advanced.js", "operations.js", "chart_support_v5.js", "portfolio.json", "portfolio.js", "decisions.js", "case_data.json", "scheme_controls.js", "case_workspace.js", "batch_context.js", "credit_data.json", "credit_engine_v5.js", "credit_workspace.js", "guided_demo_v5.js", "credit_expected.json", "selftest.js", "shell.js", "constraint_lab_v5.js", "health_v5.js", "policy_training.json", "policy_optimiser.js", "policy_selftest.js", "policy_workspace.js", "event_source.json", "event_ledger.js", "event_selftest.js", "event_workspace.js", "investment_source.json", "investment_engine.js", "investment_selftest.js", "investment_workspace.js", "triage_source.json", "triage_engine.js", "triage_selftest.js", "triage_workspace.js", "risk_engine.js", "risk_selftest.js", "risk_workspace.js", "pilot_gate.js", "pilot_selftest.js", "pilot_workspace.js", "invoice_catalog.json", "invoice_catalog.js", "phase_g_selftest.js", "presenter_v5.js", "phase_g_ui.js"], "bytes": 5681886};</script><script>const evidence={
   "workbook": "6af188f30a999_ai_analytics_case_1_data.xlsx",
   "validation_week_range": [
     23,
@@ -1005,7 +1114,7 @@ const previousPortfolioShow=showAdvanced;
 showAdvanced=function(){
  document.getElementById("decision-workbench")?.remove();previousPortfolioShow();if(!state)return;
  if(page===0){
- panel.querySelector("h1").insertAdjacentHTML("afterend",'<section class="priority-order"><div><span class="pill alert">Judge demonstration · Chilli 100 g</span><h2>Four cases are missing for retailer O0394</h2><p>IL058388 requested 6 cases. D022 billed 2. Inspect authorised alternate D024, protect its own customers and see what can actually move.</p><button id="primary-order">Resolve this shortage</button></div><div class="priority-number">4<small>unfilled cases</small></div></section>');
+ panel.querySelector("h1").insertAdjacentHTML("afterend",'<section class="priority-order"><div><h2>Shortage IL058388</h2><p>Retailer O0394 requested 6 cases of Chilli 100 g. D022 billed 2. Check available stock at authorised distributor D024.</p><button id="primary-order">Resolve this shortage</button></div><div class="priority-number">4<small>unfilled cases</small></div></section>');
  document.getElementById("primary-order").onclick=()=>openOrder("IL058388");
  panel.insertAdjacentHTML("beforeend",'<section><h2>Issued network coverage</h2>'+cards([["Retailers",portfolio.outlet_count],["Distributors",portfolio.distributor_count],["Invoice lines",portfolioCount(portfolio.lines)],["Requested cases",portfolioCount(portfolio.requested)],["Billed cases",portfolioCount(portfolio.billed)],["Unfilled cases",portfolioCount(portfolio.missed)]])+provenanceHTML()+'<div class="insight-grid"><div class="chart-box"><h3>Weekly requested and billed cases</h3><small>Gold · requested. Green · billed.</small><canvas id="historical-demand" style="width:100%;height:210px" aria-label="Weekly requested and billed cases"></canvas></div><div class="chart-box"><h3>Closing inventory value · ₹ lakh</h3><canvas id="historical-stock" style="width:100%;height:210px" aria-label="Weekly closing stock in lakh rupees"></canvas></div></div></section>');
  sourceCharts();
@@ -1725,7 +1834,7 @@ function register(def){
 }
 function badges(name){
  const kinds=PROVENANCE[name]||[];if(!kinds.length)return "";
- return '<div class="gs-provenance" aria-label="Data provenance">'+kinds.map(k=>'<span class="gs-badge gs-'+k+'" title="'+KINDS[k][1]+'">'+KINDS[k][0]+'</span>').join("")+'<button type="button" class="gs-legend-btn" aria-expanded="false">What do these mean?</button></div>';
+ return '<div class="gs-provenance" aria-label="Source and method">'+kinds.map(k=>'<span class="gs-badge gs-'+k+'" title="'+KINDS[k][1]+'">'+KINDS[k][0]+'</span>').join("")+'<button type="button" class="gs-legend-btn" aria-expanded="false">Source details</button></div>';
 }
 function legendHTML(){return '<div class="gs-legend" hidden>'+Object.entries(KINDS).map(([k,[l,d]])=>'<p><span class="gs-badge gs-'+k+'">'+l+'</span> '+d+'</p>').join("")+'</div>';}
 
@@ -3886,7 +3995,7 @@ setTimeout(launchScan,4000);
     });
 
     const theme = get("gs-theme");
-    let dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    let dark = false;
     try {
         const preference = localStorage.getItem(key);
         if (preference) dark = preference === "dark";

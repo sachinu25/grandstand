@@ -1,6 +1,6 @@
 # GranDStand
 
-GranDStand 5.1.1 is an interactive distribution prototype built for the TrenDSetter AI & Analytics case. Judges can trace a retail shortage, reserve available stock, replay a credit cut and inspect the results.
+GranDStand 5.1.2 is an interactive distribution prototype built for the TrenDSetter AI & Analytics case. Judges can trace a retail shortage, reserve available stock, replay a credit cut and inspect the results.
 
 ## Live demo
 
