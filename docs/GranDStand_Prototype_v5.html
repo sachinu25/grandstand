@@ -246,114 +246,226 @@ canvas{max-width:100%}
  .gs-slide-chart ul{gap:5px}
  .gs-present-slide td,.gs-present-slide th{padding-block:6px}
 }
-/* Plain workbench layout for the v5 prototype. */
-:root{
- --ink:#202b27;--ink-2:#45524d;--ink-3:#53605a;--surface:#fff;--canvas:#f5f6f6;
- --line:#d8dfdc;--accent:#205d4d;--accent-2:#e9f0ec;--radius:6px;--shadow:none;
- --workbench-nav:#fff;--workbench-selected:#e8f0eb;--workbench-table:#f2f5f3;
- --workbench-input:#a9b6af;--gs-guide-bg:#fff;--gs-guide-border:#d8dfdc;
+/* The v5 workbench uses the typography and density of a daily operations tool. */
+:root {
+ --ui-font:Calibri, "Liberation Sans", Arial, sans-serif;
+ --heading-font:Georgia, "Times New Roman", serif;
+ --ink:#252521;--ink-2:#504e49;--ink-3:#5d5a54;--surface:#fffefa;--canvas:#f8f7f3;
+ --line:#d8d5cd;--accent:#315474;--accent-2:#e6edf2;--radius:3px;--shadow:none;
+ --workbench-nav:#efede6;--workbench-selected:#dee7ed;--workbench-table:#f0efea;
+ --workbench-input:#a29e94;--gs-guide-bg:#f8f7f3;--gs-guide-border:#d8d5cd;
+ --gs-primary:#315474;--gs-primary-text:#fff;--primary-hover:#254562;
+ --gs-chart-axis:#504e49;--gs-chart-grid:#a6a398;--gs-chart-track:#eae8e0;
+ --gs-chart-a:#27695e;--gs-chart-b:#8a4f2a;--gs-chart-reference:#5d6c50;
 }
-:root[data-theme=dark]{
- --ink:#e9efed;--ink-2:#c0cec8;--ink-3:#b1c0b9;--surface:#202826;--canvas:#161c1a;
- --line:#46534d;--accent:#a9d8c7;--accent-2:#2b3933;
- --workbench-nav:#1d2522;--workbench-selected:#31433b;--workbench-table:#26322d;
- --workbench-input:#65766f;--gs-guide-bg:#202826;--gs-guide-border:#46534d;
+:root[data-theme=dark] {
+ --ink:#f1eee8;--ink-2:#d2cdc3;--ink-3:#c0bbaf;--surface:#242625;--canvas:#1c1e1d;
+ --line:#535650;--accent:#aed0eb;--accent-2:#333f48;
+ --workbench-nav:#222422;--workbench-selected:#333f48;--workbench-table:#2d302d;
+ --workbench-input:#777a70;--gs-guide-bg:#1c1e1d;--gs-guide-border:#535650;
+ --gs-primary:#b2d3ec;--gs-primary-text:#1c2d3b;--primary-hover:#c8e0f2;
+ --gs-chart-axis:#d2cdc3;--gs-chart-grid:#777970;--gs-chart-track:#343733;
+ --gs-chart-a:#a9d4c5;--gs-chart-b:#efb486;--gs-chart-reference:#afc896;
 }
-body{font:15px/1.55 "Segoe UI",Arial,sans-serif}
-body>header{display:none}
-main{max-width:1470px;padding:18px 30px 34px}
-h1{font:650 clamp(25px,2.5vw,34px)/1.2 "Segoe UI",Arial,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
-h2{font:650 19px/1.3 "Segoe UI",Arial,sans-serif;margin-top:0}
-main section{border-radius:6px;padding:17px 19px;box-shadow:none}
-small,.lede,.metric-caption,.network-status{color:var(--ink-2)}
-.lede{font-size:13px}
-.scroll{border-radius:0}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line)}
-th,[data-theme=dark] th{background:var(--workbench-table);color:var(--ink-2);font-weight:650}
-:is(input,select,button){border-radius:5px}
-:is(input,select):not([type=range],[type=checkbox],[type=radio]){border-color:var(--workbench-input)}
-button{font-weight:550}
-button.secondary{color:var(--ink);border-color:var(--workbench-input);background:var(--surface)}
-button.secondary:hover{background:var(--accent-2)}
-button:not(.secondary,.chip,.gs-legend-btn,.gs-toast-close,#sidebar button,.search-results button){background:#205d4d;border-color:#205d4d}
-[data-theme=dark] button:not(.secondary,.chip,.gs-legend-btn,.gs-toast-close,#sidebar button,.search-results button){background:var(--gs-primary);border-color:var(--gs-primary)}
-button:active{transform:none}
-#sidebar,[data-theme=dark] #sidebar{
- background:var(--workbench-nav);color:var(--ink);border-inline-end:1px solid var(--line);padding:18px 11px
+body {background:var(--canvas);color:var(--ink);font:16px/1.45 var(--ui-font);padding-left:222px}
+body>header {display:none}
+main {max-width:1460px;padding:14px clamp(22px,3vw,54px) 44px}
+main :is(#advanced,#gs-page) {min-width:0}
+h1 {font:400 clamp(28px,3.1vw,43px)/1.12 var(--heading-font);letter-spacing:0;margin:20px 0 8px}
+h2 {font:700 22px/1.23 var(--ui-font);letter-spacing:0;margin:0 0 11px}
+h3,.workflow-lane h3 {font:700 17px/1.27 var(--ui-font)}
+main section {color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:19px 21px;box-shadow:none}
+small,.lede,.metric-caption,.network-status,.order-card p,.timeline-row small,.empty-state {color:var(--ink-2)}
+.lede {font-size:14px;margin:6px 0 13px}
+a {color:var(--accent);text-underline-offset:3px}
+p {max-width:77ch}
+.scroll {border-radius:0;max-width:100%}
+table {font-size:15px;font-variant-numeric:tabular-nums}
+th,td {padding:8px 11px;border-bottom:1px solid var(--line)}
+thead th,[data-theme=dark] thead th {background:var(--workbench-table);color:var(--ink-2);font-size:14px;font-weight:700}
+tbody tr:last-child :is(td,th) {border-bottom:0}
+tbody tr:hover {background:var(--accent-2)}
+.grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr))}
+label {font-size:15px;color:var(--ink);font-weight:700}
+:is(input,select,button,textarea) {border-radius:3px}
+:is(input,select,textarea):not([type=range],[type=checkbox],[type=radio]) {
+ color:var(--ink);background:var(--surface);border-color:var(--workbench-input)
 }
-#sidebar .wordmark{padding:2px 8px 15px;font-size:22px;letter-spacing:-.02em;font-weight:650}
-#sidebar .wordmark small{margin-top:2px;color:var(--ink-2);font-size:12px}
-#sidebar .gs-nav-group{
- color:var(--ink-2);font-size:12px;letter-spacing:0;text-transform:none;padding:13px 8px 4px
+:is(input,textarea)::placeholder {color:var(--ink-3);opacity:1}
+button {font-weight:700}
+button.secondary {color:var(--ink);border-color:var(--workbench-input);background:var(--surface)}
+button.secondary:hover {background:var(--accent-2)}
+button:not(.secondary,.chip,.gs-legend-btn,.gs-toast-close,#sidebar button,.search-results button),
+[data-theme=dark] button:not(.secondary,.chip,.gs-legend-btn,.gs-toast-close,#sidebar button,.search-results button) {
+ background:var(--gs-primary);color:var(--gs-primary-text);border-color:var(--gs-primary)
 }
-#sidebar button,[data-theme=dark] #sidebar button{
- background:transparent;color:var(--ink);margin:1px 0;padding:6px 8px;border-radius:4px;
- font-size:13px;box-shadow:none;text-wrap:wrap
+button:not(.secondary,.chip,.gs-legend-btn,.gs-toast-close,#sidebar button,.search-results button):hover,
+[data-theme=dark] button:not(.secondary,.chip,.gs-legend-btn,.gs-toast-close,#sidebar button,.search-results button):hover {
+ background:var(--primary-hover);color:var(--gs-primary-text)
 }
-#sidebar button:hover,#sidebar button.selected,[data-theme=dark] #sidebar button:hover,[data-theme=dark] #sidebar button.selected{
+button:active {transform:none}
+.status,output,.guide-explanation,#decision-explanation,
+[data-theme=dark] :is(.status,output,.guide-explanation,#decision-explanation) {
+ background:var(--workbench-table);color:var(--ink);border-radius:3px
+}
+.pill,.chip {border-radius:3px}
+.chart-box,.order-card,.workflow-lane {border-radius:3px}
+.gs-error p,.risk-row p {margin-block:.4em}
+
+#sidebar,[data-theme=dark] #sidebar {
+ width:222px;background:var(--workbench-nav);color:var(--ink);
+ border-inline-end:1px solid var(--line);padding:22px 13px
+}
+#sidebar .wordmark {padding:2px 8px 21px;font:700 25px/1.05 var(--heading-font);letter-spacing:0;color:var(--ink)}
+#sidebar .wordmark small {margin-top:8px;color:var(--ink-2);font:400 14px/1.3 var(--ui-font)}
+#sidebar nav {display:block}
+.workbench-menu>summary {display:none}
+.workbench-group {margin:0 0 8px;padding:0 0 8px;border-bottom:1px solid var(--line)}
+.workbench-group-title {
+ color:var(--ink-2);font-size:14px;font-weight:700;padding:6px 8px;margin:0;line-height:1.4
+}
+summary.workbench-group-title:hover {color:var(--accent)}
+#sidebar button,[data-theme=dark] #sidebar button {
+ display:block;width:100%;text-align:left;background:transparent;color:var(--ink);
+ margin:1px 0;padding:6px 8px;border:0;border-radius:3px;font-size:16px;
+ font-weight:400;box-shadow:none;white-space:normal
+}
+#sidebar button:hover,#sidebar button.selected,[data-theme=dark] #sidebar button:hover,[data-theme=dark] #sidebar button.selected {
  background:var(--workbench-selected);color:var(--ink)
 }
-#sidebar button.selected{font-weight:650;box-shadow:inset 2px 0 var(--accent)}
-#sidebar a,#sidebar a.gs-present-link{color:var(--accent);margin:13px 8px;font-weight:500}
-.workspace-top{column-gap:12px;row-gap:10px;padding:0 0 14px;margin-bottom:19px}
-.workspace-top>div:nth-child(3) small{font-size:11px}
-.gs-workspace-actions{gap:5px}
-.gs-workspace-actions button{font-size:12px;padding:6px 8px;min-height:34px}
-@media(min-width:1200px){
- .workspace-top{grid-template-columns:minmax(235px,1fr) auto auto;align-items:center}
- .workspace-top>.toolbar-search{grid-row:1;grid-column:1}
- .workspace-top>div:nth-child(3){grid-row:1;grid-column:3}
- .gs-workspace-actions{grid-row:1;grid-column:2}
+#sidebar button.selected {font-weight:700;box-shadow:inset 3px 0 var(--accent)}
+#sidebar a,#sidebar a.gs-present-link {
+ display:block;color:var(--accent);margin:9px 8px;font-weight:400;font-size:14px
 }
-.workspace-top>.toolbar-search input{padding:7px 10px}
-#judge-guide{padding:12px 15px;border-radius:5px}
-.guide-launch strong{font-size:15px}.guide-launch small{margin-top:1px}
-.guide-progress{border-bottom:1px solid var(--line);gap:6px;margin:9px 0}
+.workspace-top {
+ column-gap:13px;row-gap:10px;padding:4px 0 0;margin-bottom:16px;border-bottom:0;
+ grid-template-columns:minmax(0,1fr) auto;align-items:start
+}
+.workspace-top>.toolbar-search {grid-column:1/-1;grid-row:1}
+.workspace-top>.toolbar-search input {width:100%;padding:8px 10px;font-size:15px}
+.workspace-top>.workbench-clock:nth-child(3) {grid-column:2;grid-row:2;align-self:center}
+.workbench-clock {display:flex;gap:7px;align-items:baseline;flex-direction:row-reverse;white-space:nowrap}
+#clock-pill {padding:0;background:none;color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;font-size:14px}
+.workbench-clock small {font-size:13px}
+.gs-workspace-actions {grid-column:1;grid-row:2;gap:6px}
+.gs-workspace-actions button {font-size:14px;padding:6px 9px;min-height:34px}
+@media(min-width:1130px) {
+ .workspace-top {grid-template-columns:minmax(240px,1fr) auto auto;align-items:center}
+ .workspace-top>.toolbar-search {grid-column:1;grid-row:1;max-width:535px}
+ .gs-workspace-actions {grid-column:2;grid-row:1}
+ .workspace-top>.workbench-clock:nth-child(3) {grid-column:3;grid-row:1}
+}
+#judge-guide {padding:10px 0;border-radius:0;border-width:1px 0;margin:0;background:var(--gs-guide-bg)}
+.guide-launch strong {font-size:17px}
+.guide-launch small {margin-top:1px;font-size:14px}
+.search-results {max-height:55vh;overflow:auto}
+.guide-progress {border-bottom:1px solid var(--line);gap:5px;margin:9px 0}
 .guide-progress li,[data-theme=dark] .guide-progress li,
-.guide-progress li.done,[data-theme=dark] .guide-progress li.done{
+.guide-progress li.done,[data-theme=dark] .guide-progress li.done {
  color:var(--ink-2);border-radius:0;background:none;padding:6px 8px;border-bottom:2px solid transparent
 }
-.guide-progress li.active,[data-theme=dark] .guide-progress li.active{
- color:var(--accent);background:none;border-bottom-color:var(--accent);font-weight:650
+.guide-progress li.active,[data-theme=dark] .guide-progress li.active {
+ color:var(--accent);background:none;border-bottom-color:var(--accent);font-weight:700
 }
-#judge-guide h2{font-size:22px;margin:9px 0 5px}
-.gs-provenance{margin:0 0 9px;gap:5px;min-height:23px}
-.gs-provenance .gs-badge,[data-theme=dark] .gs-provenance .gs-badge{
- color:var(--ink-2);font-weight:500;background:none;border:0;border-radius:0;padding:0 7px 0 0;
- border-right:1px solid var(--line)
+#judge-guide h2 {font:400 clamp(23px,2.5vw,32px)/1.2 var(--heading-font);margin:10px 0 5px}
+.gs-provenance {margin:0 0 9px;gap:6px;min-height:23px}
+.gs-provenance .gs-badge,[data-theme=dark] .gs-provenance .gs-badge {
+ color:var(--ink-2);font-weight:400;font-size:13px;background:none;border:0;
+ border-radius:0;padding:0 7px 0 0;border-right:1px solid var(--line)
 }
-.gs-provenance .gs-badge::before{display:none}
-.gs-legend-btn{color:var(--accent)}
-.gs-legend,.gs-palette,.gs-slide-chart,.gs-slide-metrics div{border-radius:6px}
-.metrics,#judge-guide .guide-facts .metrics{
- gap:1px;background:var(--line);border:1px solid var(--line);border-radius:5px;overflow:hidden
+.gs-provenance .gs-badge::before {display:none}
+.gs-legend-btn {color:var(--accent);font-size:13px}
+.gs-legend,.gs-palette,.gs-slide-chart,.gs-slide-metrics div {border-radius:3px}
+.gs-present-surface {font-family:var(--ui-font)}
+.gs-present-slide h2 {font-family:var(--heading-font);font-weight:400;letter-spacing:0}
+.gs-present-bar strong {letter-spacing:0}
+.metrics,#judge-guide .guide-facts .metrics {
+ gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden
 }
-.metrics article,#judge-guide .guide-facts .metrics article{
- background:var(--surface);border:0;border-radius:0;padding:11px 13px;box-shadow:none;min-width:0
+main .grid+.metrics {margin-top:11px}
+.metrics article,#judge-guide .guide-facts .metrics article {
+ background:var(--surface);border:0;border-radius:0;padding:10px 13px;box-shadow:none;min-width:0
 }
-.metrics small{font-size:12px}
-.metrics strong,#judge-guide .guide-facts .metrics strong{
- font-size:22px;letter-spacing:0;margin-top:3px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere
+.metrics small {font-size:14px}
+.metrics strong,#judge-guide .guide-facts .metrics strong {
+ font-size:25px;letter-spacing:0;margin-top:2px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere
 }
-main .priority-order,[data-theme=dark] main .priority-order{
+main .priority-order,[data-theme=dark] main .priority-order {
  background:var(--surface);border:1px solid var(--line);border-inline-start:3px solid var(--accent);align-items:center
 }
-.priority-order h2{margin:0 0 5px;font-size:20px}
-.priority-order p{margin:5px 0 7px}
-.priority-number{font-size:42px;font-weight:650;min-width:90px;color:var(--ink)}
-.pill,.chip{border-radius:4px}
-.chart-box,.order-card,.workflow-lane{border-radius:5px}
-@media(max-width:950px){
- #sidebar,[data-theme=dark] #sidebar{border-inline-end:0;border-bottom:1px solid var(--line);padding:7px 9px}
- #sidebar button{margin:0;white-space:nowrap}
- main{padding:15px 16px 30px}
+.priority-order h2 {margin:0 0 5px}
+.priority-order p {margin:5px 0 7px}
+.priority-number {font-size:39px;font-weight:700;min-width:90px;color:var(--ink)}
+.queue-intro {margin-bottom:17px}
+main .fulfilment-queue {padding:0;overflow:hidden}
+.queue-toolbar {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 17px 9px}
+.queue-toolbar h2,.queue-toolbar button {margin:0}
+.queue-filters {display:flex;flex-wrap:wrap;gap:4px 8px;padding:1px 16px 10px}
+.queue-filters button {margin:0;padding:6px 9px;min-height:35px;border-color:transparent}
+.queue-filters button[aria-pressed="true"] {color:var(--accent);background:var(--accent-2);border-color:var(--line)}
+.queue-filters button span {color:var(--ink-2);font-size:13px;margin-inline-start:.32em;font-variant-numeric:tabular-nums}
+.queue-scroll:focus-visible {outline-offset:-3px}
+.queue-table {min-width:590px}
+.queue-table :is(td,th) {padding:9px 16px;vertical-align:middle}
+.queue-table thead th {border-top:1px solid var(--line)}
+.queue-table tbody th {white-space:nowrap;background:none;color:var(--ink);font-size:15px}
+.queue-table td:last-child {width:1%;white-space:nowrap;text-align:right}
+.queue-table td small {display:block;font-size:13px;margin-top:2px}
+.queue-table button {margin:0;font-size:14px;padding:5px 9px}
+.queue-status {font-weight:700}
+.queue-status.open {color:#854918}
+.queue-status.dispatched,.queue-status.held {color:var(--accent)}
+.queue-status.received {color:#376048}
+[data-theme=dark] .queue-status.open {color:var(--warn)}
+[data-theme=dark] .queue-status.received {color:var(--good)}
+.queue-pagination {
+ display:flex;justify-content:space-between;align-items:center;gap:8px;
+ border-top:1px solid var(--line);padding:8px 16px
 }
-@media(max-width:640px){
- main section{padding:13px}
- .workspace-top>.toolbar-search{order:-2;min-width:0}
- .workspace-top>div:nth-child(3){order:-1}
- .priority-number{font-size:32px}
- .gs-workspace-actions kbd{display:none}
+.queue-pagination button {font-size:14px;padding:5px 8px;margin:0 0 0 5px}
+.queue-empty {margin:0;padding:24px 17px;border-top:1px solid var(--line);max-width:none;color:var(--ink-2)}
+@media(max-width:950px) {
+ body {padding-left:0}
+ #sidebar,[data-theme=dark] #sidebar {
+  position:relative;display:block;width:auto;min-height:54px;
+  border-inline-end:0;border-bottom:1px solid var(--line);padding:9px 14px;overflow:visible
+ }
+ #sidebar .wordmark {position:absolute;top:9px;left:14px;display:block;font-size:20px;padding:8px 0}
+ #sidebar .wordmark small {display:none}
+ .workbench-menu>summary {
+  display:list-item;width:max-content;max-width:calc(100% - 137px);
+  margin-left:auto;padding:5px 8px;color:var(--ink);font-weight:700;min-height:35px
+ }
+ .workbench-mobile-page {font-weight:400;color:var(--ink-2);margin-left:5px}
+ .workbench-mobile-page:not(:empty)::before {content:"/ ";color:var(--ink-3)}
+ #sidebar nav {
+  margin-top:6px;max-height:65vh;overflow:auto;padding:6px 2px 2px;
+  border-top:1px solid var(--line);background:var(--workbench-nav)
+ }
+ main {padding:12px 17px 34px}
+}
+@media(max-width:640px) {
+ main section {padding:13px}
+ h1 {margin-top:14px}
+ .workspace-top {display:grid}
+ .workspace-top>.workbench-clock:nth-child(3) {justify-self:end}
+ .gs-workspace-actions kbd {display:none}
+ .workbench-clock small {display:none}
+ .guide-launch {gap:10px}
+ .guide-launch small {font-size:13px}
+ #judge-guide button {font-size:14px}
+ .priority-number {font-size:32px}
+ .queue-toolbar {padding:10px 12px 6px}
+ .queue-toolbar h2 {font-size:20px}
+ .queue-toolbar button {font-size:14px;padding:6px 8px}
+ .queue-filters {padding-inline:8px}
+ .queue-table {min-width:0;table-layout:fixed}
+ .queue-table :is(td,th) {padding-inline:7px;overflow-wrap:anywhere}
+ .queue-table thead th:first-child {width:22%}
+ .queue-table thead th:last-child {width:24%}
+ .queue-table tbody th,.queue-table td:last-child {white-space:normal}
+ .queue-table td:last-child {text-align:left}
+ .queue-table button {max-width:100%;padding:5px 6px;line-height:1.2}
 }
 </style>
 <header><strong>Distribution Desk</strong><nav><a href="#replay">Replay evidence</a><a href="Distribution_Desk_Organiser_Data.html">Full analytics desk ↗</a></nav></header><main><h1>Resolve a retail shortage</h1><p>Use a neighbouring authorised distributor to cover missing cases. Each practice run shares donor stock across its requests. Counts, commitments, costs and delivery times below are judge-entered scenario inputs.</p>
@@ -404,7 +516,7 @@ root.addEventListener("offline",()=>{write("warn","Network offline","App continu
 root.addEventListener("online",()=>write("info","Network online",""));
 root.GrandLog=GrandLog;root.GrandToast=toast;
 })(globalThis);
-</script><script>window.GRAND_BUILD={"version": "5.1.2", "built": "2026-12-01 12:53:24 UTC", "modules": ["app_core.js", "allocation.js", "network.js", "advanced.js", "operations.js", "chart_support_v5.js", "portfolio.json", "portfolio.js", "decisions.js", "case_data.json", "scheme_controls.js", "case_workspace.js", "batch_context.js", "credit_data.json", "credit_engine_v5.js", "credit_workspace.js", "guided_demo_v5.js", "credit_expected.json", "selftest.js", "shell.js", "constraint_lab_v5.js", "health_v5.js", "policy_training.json", "policy_optimiser.js", "policy_selftest.js", "policy_workspace.js", "event_source.json", "event_ledger.js", "event_selftest.js", "event_workspace.js", "investment_source.json", "investment_engine.js", "investment_selftest.js", "investment_workspace.js", "triage_source.json", "triage_engine.js", "triage_selftest.js", "triage_workspace.js", "risk_engine.js", "risk_selftest.js", "risk_workspace.js", "pilot_gate.js", "pilot_selftest.js", "pilot_workspace.js", "invoice_catalog.json", "invoice_catalog.js", "phase_g_selftest.js", "presenter_v5.js", "phase_g_ui.js"], "bytes": 5681886};</script><script>const evidence={
+</script><script>window.GRAND_BUILD={"version": "5.1.3", "built": "2026-12-01 13:18:14 UTC", "modules": ["app_core.js", "allocation.js", "network.js", "advanced.js", "operations.js", "chart_support_v5.js", "portfolio.json", "portfolio.js", "decisions.js", "case_data.json", "scheme_controls.js", "case_workspace.js", "batch_context.js", "credit_data.json", "credit_engine_v5.js", "credit_workspace.js", "guided_demo_v5.js", "credit_expected.json", "selftest.js", "shell.js", "constraint_lab_v5.js", "health_v5.js", "policy_training.json", "policy_optimiser.js", "policy_selftest.js", "policy_workspace.js", "event_source.json", "event_ledger.js", "event_selftest.js", "event_workspace.js", "investment_source.json", "investment_engine.js", "investment_selftest.js", "investment_workspace.js", "triage_source.json", "triage_engine.js", "triage_selftest.js", "triage_workspace.js", "risk_engine.js", "risk_selftest.js", "risk_workspace.js", "pilot_gate.js", "pilot_selftest.js", "pilot_workspace.js", "invoice_catalog.json", "invoice_catalog.js", "phase_g_selftest.js", "presenter_v5.js", "phase_g_ui.js", "workbench_v5.js"], "bytes": 5698609};</script><script>const evidence={
   "workbook": "6af188f30a999_ai_analytics_case_1_data.xlsx",
   "validation_week_range": [
     23,
@@ -1015,7 +1127,14 @@ showAdvanced=function(){
  oldShow();if(!state)return;
  document.getElementById("clock-pill").textContent="Minute "+state.clock;
  if(page===4){panel.innerHTML='<h1>Stock Allocation</h1><p class="lede">Editable donor and retailer scenario</p>'+networkHTML();wireNetwork();}
- if(page===6){originalSections.slice(0,4).forEach(s=>s.hidden=true);panel.insertAdjacentHTML("beforeend",boardHTML());document.getElementById("board-clock").onclick=()=>transaction("advance");}
+ if(page===6){
+  originalSections.slice(0,4).forEach(s=>s.hidden=true);
+  if(window.GrandWorkbench) window.GrandWorkbench.renderQueue();
+  else {
+   panel.insertAdjacentHTML("beforeend",boardHTML());
+   document.getElementById("board-clock").onclick=()=>transaction("advance");
+  }
+ }
  if(page===1||page===3)panel.insertAdjacentHTML("beforeend",opportunitiesHTML());
  if(page===0){
  const oo=orders(state),audit=state.audit||[];
@@ -1116,7 +1235,7 @@ showAdvanced=function(){
  if(page===0){
  panel.querySelector("h1").insertAdjacentHTML("afterend",'<section class="priority-order"><div><h2>Shortage IL058388</h2><p>Retailer O0394 requested 6 cases of Chilli 100 g. D022 billed 2. Check available stock at authorised distributor D024.</p><button id="primary-order">Resolve this shortage</button></div><div class="priority-number">4<small>unfilled cases</small></div></section>');
  document.getElementById("primary-order").onclick=()=>openOrder("IL058388");
- panel.insertAdjacentHTML("beforeend",'<section><h2>Issued network coverage</h2>'+cards([["Retailers",portfolio.outlet_count],["Distributors",portfolio.distributor_count],["Invoice lines",portfolioCount(portfolio.lines)],["Requested cases",portfolioCount(portfolio.requested)],["Billed cases",portfolioCount(portfolio.billed)],["Unfilled cases",portfolioCount(portfolio.missed)]])+provenanceHTML()+'<div class="insight-grid"><div class="chart-box"><h3>Weekly requested and billed cases</h3><small>Gold · requested. Green · billed.</small><canvas id="historical-demand" style="width:100%;height:210px" aria-label="Weekly requested and billed cases"></canvas></div><div class="chart-box"><h3>Closing inventory value · ₹ lakh</h3><canvas id="historical-stock" style="width:100%;height:210px" aria-label="Weekly closing stock in lakh rupees"></canvas></div></div></section>');
+ panel.insertAdjacentHTML("beforeend",'<section><h2>Issued network coverage</h2>'+cards([["Retailers",portfolio.outlet_count],["Distributors",portfolio.distributor_count],["Invoice lines",portfolioCount(portfolio.lines)],["Requested cases",portfolioCount(portfolio.requested)],["Billed cases",portfolioCount(portfolio.billed)],["Unfilled cases",portfolioCount(portfolio.missed)]])+provenanceHTML()+'<div class="insight-grid"><div class="chart-box"><h3>Weekly requested and billed cases</h3><small>Brown shows requests. Teal shows billed cases.</small><canvas id="historical-demand" style="width:100%;height:210px" aria-label="Weekly requested and billed cases"></canvas></div><div class="chart-box"><h3>Closing inventory value · ₹ lakh</h3><canvas id="historical-stock" style="width:100%;height:210px" aria-label="Weekly closing stock in lakh rupees"></canvas></div></div></section>');
  sourceCharts();
  }
  if(page===2){panel.innerHTML='<h1>Retailer Shortages</h1><p class="lede">Inspect every unfilled invoice in the issued organiser dataset</p>'+registerHTML();document.getElementById("register-territory").value=registerTerritory;document.getElementById("register-search").oninput=e=>{registerQuery=e.target.value;registerPage=0;paintRegister();};document.getElementById("register-territory").onchange=e=>{registerTerritory=e.target.value;registerPage=0;paintRegister();};paintRegister();}
@@ -1604,7 +1723,7 @@ function drawGuide(){
  originalSections.forEach(section=>section.inert=!!judgeGuide);
  if(!judgeGuide){
   el("line").disabled=false;
-  container.innerHTML='<div class="guide-launch"><div><strong>Judge walkthrough</strong><small>Shortage → partial fulfilment → binding credit cut · about 3 minutes</small></div><button id="judge-start">Start guided demo</button></div>';
+  container.innerHTML='<div class="guide-launch"><div><strong>Guided demo</strong><small>Try a retailer shortage and see how a credit cut changes service.</small></div><button id="judge-start">Start guided demo</button></div>';
   announcedGuideStep="";live.textContent="";
   document.getElementById("judge-start").onclick=startJudgeGuide;restore();return;
  }
@@ -1797,6 +1916,7 @@ root.GrandSelfTest={run,benchmark};if(typeof module!=="undefined")module.exports
  */
 (function(root){
 "use strict";
+let started=false;
 const registry=new Map();           // page index -> {name, render}
 /* Provenance vocabulary shown on every screen (Phase 5: real versus simulated). */
 const KINDS={
@@ -1854,7 +1974,8 @@ showAdvanced=function(){
   const btn=panel.querySelector(".gs-legend-btn"),leg=panel.querySelector(".gs-legend");
   if(btn)btn.onclick=()=>{leg.hidden=!leg.hidden;btn.setAttribute("aria-expanded",String(!leg.hidden));};}
  side.querySelectorAll("[data-page]").forEach(b=>{const on=+b.dataset.page===page;b.classList.toggle("selected",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
- const want="#"+slug(views[page]||"");if(location.hash!==want)history.replaceState(null,"",location.pathname+location.search+want);
+ root.GrandWorkbench?.updateNavigation();
+ const want="#"+slug(views[page]||"");if(started&&location.hash!==want)history.replaceState(null,"",location.pathname+location.search+want);
  document.title=(views[page]||"GranDStand")+" · GranDStand";
 };
 
@@ -1888,7 +2009,8 @@ if(typeof transaction==="function"){
 function pageFromHash(){const h=decodeURIComponent(location.hash.slice(1));if(!h)return -1;return views.findIndex(v=>slug(v)===h.replace(/^page=/,""));}
 function start(){
  buildNav();
- const p=pageFromHash();page=p>=0?p:0;
+ root.GrandWorkbench?.start();
+ const p=pageFromHash();page=p>=0?p:0;started=true;
  if(state)showAdvanced();
  root.addEventListener("hashchange",()=>{const p=pageFromHash();if(p>=0&&p!==page){page=p;showAdvanced();window.scrollTo(0,0);}});
  GrandLog.info("Shell ready",views.length+" screens");
@@ -3883,8 +4005,8 @@ setTimeout(launchScan,4000);
 
     const ui = document.createElement("div");
     ui.className = "gs-workspace-actions";
-    ui.innerHTML = '<button id="gs-search-open" class="secondary" type="button" aria-keyshortcuts="Control+K Meta+K">Search commands <kbd>Ctrl+K</kbd></button>' +
-        '<button id="gs-present-open" type="button">Presenter</button><button id="gs-theme" class="secondary" type="button" aria-pressed="false">Dark mode</button>';
+    ui.innerHTML = '<button id="gs-search-open" class="secondary" type="button" aria-keyshortcuts="Control+K Meta+K">Go to… <kbd>Ctrl+K</kbd></button>' +
+        '<button id="gs-present-open" class="secondary" type="button">Presenter</button><button id="gs-theme" class="secondary" type="button" aria-pressed="false">Dark mode</button>';
     topbar.prepend(ui);
 
     const skip = document.createElement("a");
@@ -3897,7 +4019,7 @@ setTimeout(launchScan,4000);
     const palette = document.createElement("dialog");
     palette.className = "gs-palette";
     palette.setAttribute("aria-labelledby", "gs-command-title");
-    palette.innerHTML = '<div class="gs-dialog-heading"><h2 id="gs-command-title">Search commands</h2><button class="secondary" id="gs-command-close" type="button">Close</button></div>' +
+    palette.innerHTML = '<div class="gs-dialog-heading"><h2 id="gs-command-title">Find a screen or record</h2><button class="secondary" id="gs-command-close" type="button">Close</button></div>' +
         '<label for="gs-command-input" class="gs-sr-only">Search screens, invoice IDs, distributors or presets</label>' +
         '<input id="gs-command-input" type="search" role="combobox" autocomplete="off" aria-expanded="true" aria-controls="gs-command-options" aria-autocomplete="list" aria-describedby="gs-command-help" placeholder="Screen, IL058388, D024, or credit preset">' +
         '<p id="gs-command-matches" role="status" class="gs-sr-only"></p><ul role="listbox" aria-label="Search results" id="gs-command-options"></ul>' +
@@ -3916,8 +4038,10 @@ setTimeout(launchScan,4000);
     }
     function search(query) {
         const cleaned = searchable(query);
-        const screens = [...side.querySelectorAll("button[data-page]")].map(button =>
-            ({ label:screenName(button), meta:"Screen", open:() => view(views[Number(button.dataset.page)]) }));
+        const screens = [...side.querySelectorAll("button[data-page]")].map(button => {
+            const name = views[Number(button.dataset.page)];
+            return { label:screenName(button), meta:"Screen", alias:name, open:() => view(name) };
+        });
         if (!cleaned) return screens.slice(0, 12);
         const words = cleaned.split(" "), entries = [];
         for (const row of lookup().match(query.trim())) {
@@ -3930,7 +4054,7 @@ setTimeout(launchScan,4000);
             label:name, meta:"Constraint Lab preset", open:() => { GrandLab.applyPreset(index); view("Constraint Lab"); },
         }));
         entries.push(...screens);
-        return entries.filter(entry => words.every(word => searchable(entry.label + " " + entry.meta).includes(word))).slice(0, 12);
+        return entries.filter(entry => words.every(word => searchable([entry.label, entry.meta, entry.alias].join(" ")).includes(word))).slice(0, 12);
     }
     function highlight(index, scroll = false) {
         activeIndex = index;
@@ -4013,4 +4137,186 @@ setTimeout(launchScan,4000);
     paintTheme();
 })();
 
+</script><script>/* Desktop navigation and the order queue in the v5 workbench. */
+(function (root) {
+    "use strict";
+
+    const labels = {
+        "Executive Overview": "Overview",
+        "Reservation Management": "Stock reservations",
+        "Fulfilment Operations": "Fulfilment",
+        "Retailer Management": "Retailer shortages",
+        "Stock Allocation": "Allocate stock",
+        "Policy Optimiser": "Replenishment policies",
+        "Constraint Lab": "Compare constraints",
+        "Distributor Risk": "Distributor risk",
+        "Credit Shock": "Credit scenarios",
+        "Inventory Intelligence": "Inventory",
+        "Donor Network": "Distributor network",
+        "Analytics & Insights": "Service and stock results",
+        "Scenario Simulator": "Practice scenarios",
+        "Integration Replay": "Invoice upload replay",
+        "Scheme & Territory Triage": "Scheme and territory review",
+        "Evidence & Case Fit": "Case evidence",
+        "Audit & Transaction History": "Transaction history",
+        "System Health": "Build checks",
+        "Presenter Mode": "Presenter",
+    };
+    const headings = ["Daily work", "Planning", "Case tools", "Records and checks"];
+    const desktop = matchMedia("(min-width: 951px)");
+    let menu, mobileLabel, currentScreen;
+    let filter = "all", queuePage = 0;
+    const pageSize = 12;
+
+    function start() {
+        const wordmark = side.querySelector(".wordmark");
+        wordmark.querySelector("small").textContent = "Distribution workspace";
+        menu = document.createElement("details");
+        menu.className = "workbench-menu";
+        const summary = document.createElement("summary");
+        summary.innerHTML = 'Menu <span class="workbench-mobile-page"></span>';
+        mobileLabel = summary.querySelector("span");
+        const nav = document.createElement("nav");
+        nav.setAttribute("aria-label", "Workspace");
+        menu.append(summary, nav);
+
+        let group;
+        let groupIndex = 0;
+        for (const item of [...side.children]) {
+            if (item.matches(".gs-nav-group")) {
+                group = document.createElement(groupIndex ? "details" : "div");
+                group.className = "workbench-group";
+                const title = document.createElement(groupIndex ? "summary" : "p");
+                title.className = "workbench-group-title";
+                title.textContent = headings[groupIndex++] || item.textContent;
+                group.append(title);
+                nav.append(group);
+                item.remove();
+            } else if (item.matches("button[data-page]")) {
+                item.textContent = labels[views[+item.dataset.page]] || item.textContent;
+                (group || nav).append(item);
+            } else if (item.matches("a")) {
+                item.textContent = item.classList.contains("gs-present-link") ? "Competition notes" : "Organiser analytics";
+                nav.append(item);
+            }
+        }
+        wordmark.after(menu);
+        menu.open = desktop.matches;
+        desktop.addEventListener("change", event => { menu.open = event.matches; });
+        nav.addEventListener("click", event => {
+            if (!desktop.matches && event.target.closest("button[data-page]")) {
+                menu.open = false;
+                summary.focus({preventScroll: true});
+            }
+        });
+
+        const search = el("find-order");
+        search.placeholder = "Find an invoice, retailer or distributor";
+        search.setAttribute("aria-label", "Find a practice order");
+        const clock = el("clock-pill").parentElement;
+        clock.className = "workbench-clock";
+        clock.querySelector("small").textContent = "Practice clock";
+    }
+
+    function updateNavigation() {
+        const label = labels[views[page]];
+        const heading = panel.querySelector(":scope > h1");
+        if (label && heading?.textContent === views[page]) heading.textContent = label;
+        const note = panel.querySelector(":scope > .lede");
+        if (note?.textContent.startsWith("Local practice run ·")) note.remove();
+
+        if (!menu || currentScreen === page) return;
+        currentScreen = page;
+        const selected = side.querySelector('[aria-current="page"]');
+        if (!selected) return;
+        mobileLabel.textContent = selected.textContent;
+        const group = selected.closest("details.workbench-group");
+        if (group) group.open = true;
+        if (desktop.matches) menu.open = true;
+    }
+
+    function describe(invoice) {
+        const order = state.orders[invoice.id];
+        switch (order?.status) {
+        case "held":
+            return { stage:"held", label:"Reserved", action:"Review dispatch",
+                note:order.qty + " cases held · " + Math.max(0, order.expires-state.clock) + " min left" };
+        case "dispatched":
+            return { stage:"dispatched", label:"In transit", action:"Verify receipt",
+                note:order.qty + " cases sent · " + Math.max(0, order.arrival-state.clock) + " min to arrival" };
+        case "received": {
+            const remaining = invoice.short - order.qty;
+            return { stage:"received", label:"Received", action:"View receipt",
+                note:order.qty + " received · " + remaining + " still unfilled · " + (order.onTime ? "On time" : "Late") };
+        }
+        default:
+            return { stage:"open", label:"Needs stock", action:"Inspect order",
+                note:invoice.short + " cases missing · " + donorFor(state, invoice) };
+        }
+    }
+
+    function renderQueue() {
+        const rows = cases.map(invoice => ({ invoice, ...describe(invoice) }));
+        const stages = [
+            ["all", "All orders"], ["open", "Needs stock"], ["held", "Reserved"],
+            ["dispatched", "In transit"], ["received", "Received"],
+        ];
+        const filters = stages.map(([key, name]) => {
+            const count = key === "all" ? rows.length : rows.filter(row => row.stage === key).length;
+            return '<button type="button" class="secondary" data-stage="' + key + '" aria-pressed="' +
+                (filter === key) + '">' + name + ' <span>' + fmt(count) + '</span></button>';
+        }).join("");
+        const matches = filter === "all" ? rows : rows.filter(row => row.stage === filter);
+        const pages = Math.max(1, Math.ceil(matches.length / pageSize));
+        queuePage = Math.min(queuePage, pages - 1);
+        const start = queuePage * pageSize, end = Math.min(start + pageSize, matches.length);
+        const body = matches.slice(start, end).map(({ invoice, stage, label, action, note }) =>
+            '<tr><th scope="row">' + escapeText(invoice.id) + '</th><td><strong>' + escapeText(invoice.outlet) +
+            '</strong><small>' + escapeText(invoice.product) + '</small></td><td><span class="queue-status ' + stage +
+            '">' + label + '</span><small>' + escapeText(note) + '</small></td><td><button class="secondary" data-jump="' +
+            escapeText(invoice.id) + '" aria-label="' + action + ' ' + escapeText(invoice.id) + '">' +
+            action + '</button></td></tr>').join("");
+        const orders = matches.length
+            ? '<div class="scroll queue-scroll" tabindex="0" role="region" aria-label="Fulfilment orders"><table class="queue-table"><caption class="gs-sr-only">Practice orders</caption><thead><tr><th scope="col">Invoice</th><th scope="col">Retailer and item</th><th scope="col">Status and quantity</th><th scope="col">Next action</th></tr></thead><tbody>' + body + '</tbody></table></div>'
+            : '<p class="queue-empty">No orders at this stage in this practice run.</p>';
+        const footer = matches.length > pageSize ? '<div class="queue-pagination"><small role="status">' +
+            'Showing ' + fmt(start + 1) + '–' + fmt(end) + ' of ' + fmt(matches.length) + '</small><div>' +
+            '<button class="secondary" type="button" id="queue-prev"' + (queuePage === 0 ? ' disabled' : '') + '>Previous</button>' +
+            '<button class="secondary" type="button" id="queue-next"' + (queuePage + 1 === pages ? ' disabled' : '') + '>Next</button>' +
+            '</div></div>' : '';
+        const heading = panel.querySelector("h1");
+        panel.replaceChildren(heading);
+        heading.insertAdjacentHTML("afterend",
+            '<p class="lede queue-intro">Track each practice order from the first shortage to its receipt.</p>' +
+            '<section class="fulfilment-queue" aria-label="Order queue"><div class="queue-toolbar"><h2>Orders</h2>' +
+            '<button class="secondary" type="button" id="board-clock">Advance clock 15 min</button></div>' +
+            '<div class="queue-filters" role="group" aria-label="Filter by fulfilment status">' + filters + '</div>' +
+            orders + footer + '</section>');
+
+        panel.querySelector(".queue-filters").onclick = event => {
+            const button = event.target.closest("[data-stage]");
+            if (!button || filter === button.dataset.stage) return;
+            filter = button.dataset.stage;
+            queuePage = 0;
+            showAdvanced();
+            panel.querySelector('[data-stage="' + filter + '"]')?.focus({preventScroll:true});
+        };
+        for (const [id, delta] of [["queue-prev", -1], ["queue-next", 1]]) {
+            const button = el(id);
+            if (!button) continue;
+            button.onclick = () => {
+                queuePage += delta;
+                showAdvanced();
+                const nextFocus = el(id);
+                (nextFocus.disabled ? panel.querySelector(".queue-pagination button:enabled") : nextFocus)?.focus({preventScroll:true});
+            };
+        }
+        el("board-clock").onclick = async () => {
+            await transaction("advance");
+            el("board-clock")?.focus({preventScroll:true});
+        };
+    }
+
+    root.GrandWorkbench = { start, updateNavigation, renderQueue };
+})(globalThis);
 </script><script>GrandShell.start();</script>

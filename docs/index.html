@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GranDStand · Distribution decision desk · TrenDSetter 5.0</title>
+<title>GranDStand | Distribution workspace</title>
 <style>
 :root{--ink:#13302a;--ink-2:#4b635d;--ink-3:#71857f;--line:#dfe7e3;--canvas:#f4f6f4;--surface:#fff;--accent:#0f6b55;--accent-2:#e3f1ec;--gold:#b7791f;--good:#11734f;--bad:#b3261e;--warn:#8a5a00;--s1:#2a78d6;--s2:#eb6834}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -57,61 +57,77 @@ footer{padding:36px 0 60px;color:var(--ink-3);font-size:13px;border-top:1px soli
 .table-wrap,.scroll-table{overflow:auto}
 :focus-visible{outline:3px solid #1d5fae;outline-offset:3px}
 @media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.grid3,.grid2,.qa{grid-template-columns:1fr}nav.top a:not(.btn){display:none}}
-/* Compact project index with the same evidence and live calculations. */
-:root{--ink:#202b27;--ink-2:#45524d;--ink-3:#53605a;--line:#d8dfdc;--canvas:#fff;--surface:#fff;--accent:#205d4d;--accent-2:#e9f0ec}
-body{font:15px/1.65 "Segoe UI",Arial,sans-serif}
-nav.top{background:#fff;backdrop-filter:none}
-nav.top .wrap{height:54px;gap:15px}
-nav.top b{font-size:17px}
-nav.top a:not(.btn){color:var(--ink-2)}
-header.hero{padding:35px 0 26px;background:#fff}
-.eyebrow{color:var(--ink-2);font-size:13px;letter-spacing:0;text-transform:none;font-weight:550}
-h1{font-size:clamp(36px,5vw,52px);margin:.12em 0 .24em;letter-spacing:-.025em}
-.hero p.lead{font-size:17px;margin:0 0 17px;max-width:68ch}
-.btn{padding:8px 12px;border:1px solid var(--accent);border-radius:5px;font-size:14px}
-.btn.ghost{border:1px solid var(--line);background:white}
-.cta{gap:8px}
-.stats{border:1px solid var(--line);background:var(--line);border-radius:5px;overflow:hidden;gap:1px;margin-top:24px}
-.stat{border:0;border-radius:0;padding:10px 14px}
-.stat b{font-size:22px;letter-spacing:0}
-.tag,.pill{border-radius:4px}
-.tag::before{display:none}
-section{padding:26px 0}
-section h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.015em}
-section .intro{font-size:15px}
-.grid2,.grid3,.qa{gap:16px;margin-top:13px}
-.card{border:0;border-radius:0;border-top:1px solid var(--line);padding:12px 0}
-.card h3{font-size:16px}
-.table-wrap,.scroll-table{border:1px solid var(--line);border-radius:5px}
-table{border:0;border-radius:0}
-th{background:#f2f5f3;text-transform:none;letter-spacing:0;color:var(--ink-2)}
-th,td{padding:8px 11px;border-color:var(--line)}
-.arch svg{border-radius:5px}
-ol.steps{gap:0;margin-top:9px;list-style:decimal;padding-left:1.55rem}
-ol.steps li{padding:9px 0;border:0;border-bottom:1px solid var(--line);border-radius:0}
-ol.steps li::before{content:none}
-footer{padding:20px 0 32px}
-@media(max-width:640px){.wrap{padding-inline:16px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Competition notes styled to match the operations workspace. */
+:root {
+ --ui-font:Calibri,"Liberation Sans",Arial,sans-serif;
+ --heading-font:Georgia,"Times New Roman",serif;
+ --ink:#252521;--ink-2:#504e49;--ink-3:#5d5a54;--line:#d8d5cd;
+ --canvas:#f8f7f3;--surface:#fffefa;--accent:#315474;--accent-2:#e6edf2;
+}
+body {font:17px/1.5 var(--ui-font)}
+.wrap {max-width:1070px}
+nav.top {background:#efede6;backdrop-filter:none}
+nav.top .wrap {height:57px;gap:19px}
+nav.top b {font:700 21px/1.2 var(--heading-font);letter-spacing:0}
+nav.top a:not(.btn) {color:var(--ink-2);font-size:15px}
+nav.top a:not(.btn):hover {text-decoration:underline}
+header.hero {padding:36px 0 24px;background:var(--canvas)}
+.eyebrow {color:var(--ink-2);font-size:14px;letter-spacing:0;text-transform:none;font-weight:400}
+h1,section h2 {font-family:var(--heading-font);font-weight:400;letter-spacing:0}
+h1 {font-size:clamp(36px,5.5vw,56px);margin:.15em 0 .22em}
+.hero p.lead {font-size:18px;margin:0 0 16px;max-width:64ch}
+.btn {padding:7px 12px;border:1px solid var(--accent);border-radius:3px;font-size:15px}
+.btn.ghost {border:1px solid #a29e94;background:var(--surface)}
+.cta {gap:8px}
+.stats {
+ border-block:1px solid var(--line);background:transparent;border-radius:0;gap:0;margin-top:26px
+}
+.stat {border:0;border-radius:0;background:transparent;padding:8px 12px}
+.stat b {font-size:23px;letter-spacing:0;font-variant-numeric:tabular-nums}
+.stat small {font-size:14px}
+.tag,.pill {border-radius:3px;font-size:13px;padding:0 4px}
+.tag::before {display:none}
+section {padding:26px 0}
+section h2 {font-size:clamp(24px,3vw,35px);line-height:1.2}
+section .intro {font-size:17px}
+.grid2,.grid3,.qa {gap:18px;margin-top:11px}
+.card {border:0;border-radius:0;background:transparent;border-top:1px solid var(--line);padding:10px 0}
+.card h3 {font-size:18px;margin-bottom:.25em}
+.card p {margin-top:.4em}
+.table-wrap,.scroll-table {border:1px solid var(--line);border-radius:3px}
+table {border:0;border-radius:0;background:var(--surface);font-size:15px}
+th {background:#f0efea;text-transform:none;letter-spacing:0;color:var(--ink-2)}
+th,td {padding:8px 11px;border-color:var(--line)}
+.arch svg {border-radius:3px}
+ol.steps {gap:0;margin-top:9px;list-style:decimal;padding-left:1.55rem}
+ol.steps li {padding:9px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent}
+ol.steps li::before {content:none}
+footer {padding:20px 0 32px;font-size:14px}
+.live-note {font-size:14px;overflow-wrap:anywhere}
+@media(max-width:640px) {
+ .wrap {padding-inline:16px}
+ .stats {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
 
 <nav class="top"><div class="wrap"><b>GranDStand</b><a href="#decision">Decision</a><a href="#architecture">Architecture</a><a href="#results">Results</a><a href="#defence">Defence</a><a href="#demo">Demo</a><a class="btn" href="GranDStand_Prototype_v5.html#executive-overview">Open prototype</a></div></nav>
 
 <header class="hero"><div class="wrap">
- <div class="eyebrow">TrenDSetter 5.0 · Distribution case prototype</div>
+ <div class="eyebrow">TrenDSetter 5.0 distribution case</div>
  <h1>GranDStand</h1>
  <p class="lead">Review retailer shortages, check distributor stock and test how a change in credit affects orders. The guided demo walks through a four-case shortage from stock confirmation to receipt.</p>
- <div class="cta"><a class="btn" href="GranDStand_Prototype_v5.html#executive-overview">Start the guided demo →</a><a class="btn ghost" href="GranDStand_Prototype_v5.html#constraint-lab">Constraint Lab</a><a class="btn ghost" href="GranDStand_Prototype_v5.html#presenter-mode">Presenter</a><a class="btn ghost" href="GranDStand_Prototype_v5.html#system-health">System Health</a></div>
+ <div class="cta"><a class="btn" href="GranDStand_Prototype_v5.html#executive-overview">Open guided walkthrough</a><a class="btn ghost" href="GranDStand_Prototype_v5.html#constraint-lab">Constraint Lab</a><a class="btn ghost" href="GranDStand_Prototype_v5.html#presenter-mode">Presenter</a><a class="btn ghost" href="GranDStand_Prototype_v5.html#system-health">System Health</a></div>
  <div class="stats" id="stats"></div>
  <p class="live-note"><span class="tag t-source">Source data</span> Issued synthetic workbook, SHA-256 <code id="sha"></code>. These figures reconcile with the case brief exactly.</p>
 </div></header>
 
 <section id="decision"><div class="wrap">
  <div class="eyebrow">The decision</div>
- <h2>Improve availability without buying it with stock</h2>
+ <h2>Keep orders filled with less stock</h2>
  <p class="intro">The brief sets two targets that pull against each other: at least 15% less average weekly closing stock, and case fill of at least 97%. Both must hold within distributor credit, storage, vehicle, shelf-life and order-multiple limits, with territory rights and scheme obligations under accountable control. The pilot must cost at most ₹8 lakh, and year one at most ₹18 lakh.</p>
  <div class="grid3">
   <div class="card"><span class="tag t-replay">Simulation on source data</span><h3>Replenishment rules</h3><p>The replenishment rule orders up to forecast plus safety stock. It honours credit headroom, storage room, shelf life, the 2-case multiple and vehicle part-loads. When funds are short, credit goes first to the SKUs with the least cover.</p></div>
-  <div class="card"><span class="tag t-live">AI, with a fallback</span><h3>Demand forecast</h3><p>The demand forecast (SES / SBA for intermittent cells) is the one AI component. Switch it off and a 4-week average takes over. Every rule, constraint and workflow keeps running.</p></div>
+  <div class="card"><span class="tag t-live">Forecast method</span><h3>Demand forecast</h3><p>The demand forecast (SES / SBA for intermittent cells) is the one AI component. Switch it off and a 4-week average takes over. Every rule, constraint and workflow keeps running.</p></div>
   <div class="card"><span class="tag t-scenario">Human approval</span><h3>Approvals</h3><p>Territory exceptions, scheme credits (two finance reviews) and dispute closure (retailer acknowledgement) need an accountable person. Model outputs stay advisory.</p></div>
  </div>
 </div></section>
@@ -209,7 +225,7 @@ footer{padding:20px 0 32px}
 
 <footer><div class="wrap">GranDStand · TrenDSetter 5.0 case · synthetic organiser data. Figures are dataset results, not DS Group results or industry benchmarks. Build <span id="build"></span>. See the <a href="verification.html#testing">test report</a> and <a href="verification.html#changes">changelog</a>.</div></footer>
 
-<script>window.GRAND_BUILD={"version": "5.1.2", "built": "2026-12-01 12:53:24 UTC"};const evidence={
+<script>window.GRAND_BUILD={"version": "5.1.3", "built": "2026-12-01 13:18:14 UTC"};const evidence={
   "workbook": "6af188f30a999_ai_analytics_case_1_data.xlsx",
   "validation_week_range": [
     23,
