@@ -1,8 +1,8 @@
 # GranDStand
 
-GranDStand is a browser-based distribution operations prototype for the TrenDSetter AI & Analytics case. It helps a reviewer work through a retailer shortage, inspect available distributor stock, test operating constraints and credit scenarios, and review the resulting service and stock trade-offs.
+GranDStand is a browser-based distribution operations prototype for the TrenDSetter AI & Analytics case. It explores a practical distribution decision: how to improve retailer service and reduce inventory without exceeding limits on distributor credit, storage, vehicles, shelf life, order multiples, territory permissions or scheme approvals.
 
-It is a demonstrator built around derived records from the organiser's **synthetic** case workbook. It is not a live ordering system, and its results are not claims about DS Group or the wider industry.
+The prototype lets a reviewer trace a shortage decision, compare replenishment choices and inspect the resulting service and stock trade-offs. It uses derived records from the organiser's **synthetic** case workbook. It is not a live ordering system, and its results are not claims about DS Group or the wider industry.
 
 ## Try it
 
@@ -12,21 +12,23 @@ It is a demonstrator built around derived records from the organiser's **synthet
 
 The repository does not include screenshot files. The live pages above are the available visual demo.
 
-## What it does
+## Features
 
-- **Walk through a shortage:** inspect a retailer's missing cases, confirm stock, reserve inventory, and follow dispatch and receipt actions with a decision history.
-- **Test operating constraints:** use Constraint Lab to explore how credit, storage, vehicle capacity, order multiples, safety stock, forecast choice and upstream supply affect the replay.
-- **Compare replenishment policies:** inspect policy-search results and evaluate a selected policy against the same four-week case window.
-- **Review distributor and inventory signals:** explore distributor risk, inventory, donor availability and analytics derived from the case data.
-- **Rehearse operational controls:** replay queued invoice uploads, check retry handling and dated territory permissions, and work through scheme and territory review scenarios.
-- **Examine pilot economics:** adjust investment assumptions, view downside sensitivities and use the Day-90 Pilot Gate to consider pilot decisions.
-- **Present and inspect the prototype:** use Presenter Mode, search screens and invoices with **Ctrl+K**, and open System Health to run in-app checks and view runtime diagnostics.
+| Area | What you can do |
+| --- | --- |
+| Shortage fulfilment | Follow a retailer shortage from stock confirmation through reservation, dispatch and receipt. The workflow checks available, committed and protected stock, deadlines, shelf life and entered trip costs, and records a decision history. |
+| Replenishment | Use Constraint Lab to adjust credit, storage, vehicle capacity, order multiples, safety stock, forecast choice and upstream supply, then compare the effect on orders, service and closing stock. |
+| Policy comparison | Inspect the replenishment policy search and compare its training results with a selected policy evaluated over the same four-week case window. |
+| Distribution analysis | Open the separate Distribution Desk to explore distributor, inventory, territory, order, scheme and outlet signals derived from the case data. |
+| Operational controls | Replay queued invoice uploads and retries, review dated territory permissions, and work through scheme and territory triage scenarios. |
+| Pilot economics | Adjust investment assumptions, inspect downside sensitivities and use the Day-90 Pilot Gate to consider a pilot decision. |
+| Presentation and diagnostics | Use Presenter Mode, search for screens or invoices with **Ctrl+K**, and run the in-app checks and view runtime diagnostics in System Health. |
 
 Some workflows use typed demonstration inputs and simulate operator roles. Model output is advisory; the prototype represents human approvals in the workflow rather than authenticating real users.
 
 ## Run locally
 
-There is no package installation or build step. The prototype is made of static HTML files with bundled JavaScript, styles and derived data. A modern browser and Python 3 (for the local web server) are sufficient; there are no Node.js packages or external runtime assets to install.
+There is no package installation or build step. The prototype is made of static HTML files with bundled JavaScript, styles and derived data. A current browser is required; Python 3 is only needed if you want to use the local preview server below. No Node.js packages or external runtime assets need to be installed.
 
 ```bash
 git clone https://github.com/sachinu25/grandstand.git
@@ -41,15 +43,22 @@ Open <http://localhost:8000/> in your browser. The server serves `docs/index.htm
 python3 -m http.server 8765 --directory docs
 ```
 
-Serve the files over HTTP rather than opening them with `file://`; the prototype uses browser storage for practice transactions and scenarios.
+Serve the files over HTTP rather than opening them with `file://`; the prototype uses browser storage for practice transactions and scenarios. To preview the analytics desk directly, open <http://localhost:8000/Distribution_Desk_Organiser_Data.html>.
 
-### Browser and storage
+### Requirements and browser storage
 
-Use a current version of Chrome, Firefox, Edge or Safari with JavaScript and browser storage enabled. The reservation and scheme ledgers use IndexedDB; preferences and some practice scenarios use local storage. This state belongs to the browser on the current device. It is not shared with other users or sent to a project server.
+| Requirement | Details |
+| --- | --- |
+| Browser | A current version of Chrome, Firefox, Edge or Safari with JavaScript and browser storage enabled |
+| Local web server | Python 3 standard library (`http.server`), or any static HTTP server; not required for GitHub Pages |
+| Package manager / build tools | None |
+| Environment variables or API credentials | None |
+
+The reservation and scheme ledgers use IndexedDB; preferences and some practice scenarios use browser storage. This state belongs to the browser on the current device. It is not shared with other users or sent to a project server. Clearing site data removes locally saved practice state.
 
 ## Suggested walkthrough
 
-1. On the landing page, select **Start guided demo** to follow a retailer shortage from stock confirmation through receipt.
+1. On the landing page, select **Start guided demo** to follow the four-case shortage for invoice `IL058388` from stock confirmation through receipt.
 2. Open **Constraint Lab** and adjust a constraint to compare the resulting orders, fill and closing stock.
 3. Use **Policy Optimiser** to inspect the policy search; distinguish its training results from the frozen evaluation.
 4. Open **Integration Replay** to examine queued uploads and retries, then review **Scheme & Territory Triage**.
@@ -103,7 +112,7 @@ No dependency manager or third-party runtime library is required to preview the 
 
 ## Configuration and troubleshooting
 
-There is no environment file, API key or server configuration. The main configurable inputs are exposed within the prototype's scenario and constraint screens.
+There is no environment file, API key or application-server configuration. The main configurable inputs are exposed within the prototype's scenario and constraint screens.
 
 | Problem | What to try |
 | --- | --- |
