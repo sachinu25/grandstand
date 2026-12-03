@@ -1,32 +1,150 @@
+<div align="center">
+
 # GranDStand
 
-GranDStand is a browser-based distribution operations prototype for the TrenDSetter AI & Analytics case. It helps a reviewer work through a retailer shortage, inspect available distributor stock, test operating constraints and credit scenarios, and review the resulting service and stock trade-offs.
+### A browser-based distribution operations workbench
 
-It is a demonstrator built around derived records from the organiser's **synthetic** case workbook. It is not a live ordering system, and its results are not claims about DS Group or the wider industry.
+Explore retail shortages, distributor stock, replenishment constraints, and pilot decisions using a transparent synthetic case-data prototype.
 
-## Try it
+[![HTML5](https://img.shields.io/badge/HTML5-static%20pages-E34F26?logo=html5&logoColor=white)](https://developer.mozilla.org/docs/Web/HTML)
+[![CSS](https://img.shields.io/badge/CSS-responsive%20UI-1572B6?logo=css3&logoColor=white)](https://developer.mozilla.org/docs/Web/CSS)
+[![JavaScript](https://img.shields.io/badge/JavaScript-browser%20logic-F7DF1E?logo=javascript&logoColor=222)](https://developer.mozilla.org/docs/Web/JavaScript)
+[![GitHub Pages](https://img.shields.io/badge/Deploy-GitHub%20Pages-222?logo=githubpages&logoColor=white)](https://pages.github.com/)
 
-- **[Open the live prototype](https://sachinu25.github.io/grandstand/)** — start with the guided shortage demo or use **Presenter** for a walkthrough.
-- [Open the analytics desk](https://sachinu25.github.io/grandstand/Distribution_Desk_Organiser_Data.html) for the organiser-data analysis views.
-- [Read the evidence and provenance notes](https://sachinu25.github.io/grandstand/evidence-sources.html) or the [build verification report](https://sachinu25.github.io/grandstand/verification.html).
+**[Launch the demo](https://sachinu25.github.io/grandstand/)** ·
+[Open the operations workbench](https://sachinu25.github.io/grandstand/GranDStand_Prototype_v5.html) ·
+[Explore the analytics desk](https://sachinu25.github.io/grandstand/Distribution_Desk_Organiser_Data.html)
 
-The repository does not include screenshot files. The live pages above are the available visual demo.
+</div>
 
-## What it does
+> **Prototype, not a production ordering system.** GranDStand uses derived records from the organiser's synthetic case workbook. It does not represent live DS Group data, authenticate real operators, or submit real orders.
 
-- **Walk through a shortage:** inspect a retailer's missing cases, confirm stock, reserve inventory, and follow dispatch and receipt actions with a decision history.
-- **Test operating constraints:** use Constraint Lab to explore how credit, storage, vehicle capacity, order multiples, safety stock, forecast choice and upstream supply affect the replay.
-- **Compare replenishment policies:** inspect policy-search results and evaluate a selected policy against the same four-week case window.
-- **Review distributor and inventory signals:** explore distributor risk, inventory, donor availability and analytics derived from the case data.
-- **Rehearse operational controls:** replay queued invoice uploads, check retry handling and dated territory permissions, and work through scheme and territory review scenarios.
-- **Examine pilot economics:** adjust investment assumptions, view downside sensitivities and use the Day-90 Pilot Gate to consider pilot decisions.
-- **Present and inspect the prototype:** use Presenter Mode, search screens and invoices with **Ctrl+K**, and open System Health to run in-app checks and view runtime diagnostics.
+## Project overview
 
-Some workflows use typed demonstration inputs and simulate operator roles. Model output is advisory; the prototype represents human approvals in the workflow rather than authenticating real users.
+GranDStand is a static, browser-run decision-support prototype for the TrenDSetter AI & Analytics distribution case. It brings shortage resolution, replenishment analysis, operating constraints, and pilot economics into one demonstrable workspace. The UI distinguishes source observations, historical replays, what-if scenarios, and practice transactions so that evidence and assumptions are not conflated.
 
-## Run locally
+**[Try the guided walkthrough](https://sachinu25.github.io/grandstand/GranDStand_Prototype_v5.html#executive-overview)** to follow a four-case shortage from stock confirmation to receipt, or use **Presenter** for a judge-friendly tour.
 
-There is no package installation or build step. The prototype is made of static HTML files with bundled JavaScript, styles and derived data. A modern browser and Python 3 (for the local web server) are sufficient; there are no Node.js packages or external runtime assets to install.
+## Problem statement
+
+Distribution teams must serve retailer demand while managing limited distributor stock, credit, storage, vehicle capacity, shelf life, order multiples, territory permissions, and scheme obligations. A policy that improves one measure can worsen another: reducing stock without checking service, timing, and operational constraints can produce a misleading result.
+
+GranDStand makes these trade-offs inspectable. It combines source-data analysis with constrained replays and operator-led practice flows, while keeping approvals and model outputs in their proper roles: **the model is advisory; accountable decisions remain with a person.**
+
+## Key features
+
+| Capability | What you can inspect |
+| --- | --- |
+| **Shortage fulfilment** | Confirm physical stock, commitments, and protected reserve; place a timed hold; dispatch; confirm receipt; inspect decision history. |
+| **Replenishment & constraints** | Explore forecast and safety-stock choices alongside credit, storage, shelf-life, vehicle, and order-multiple limits. |
+| **Policy Optimiser** | Review a 144-policy training search and a separately frozen evaluation; inspect the method and limitations before interpreting results. |
+| **Distributor & inventory analytics** | Explore stock, service, donor availability, ordering, and territory-level analysis in the standalone analytics desk. |
+| **Integration Replay** | Rehearse offline invoice uploads, reconnect/retry behavior, and duplicate-safe event handling. |
+| **Scheme & Territory Triage** | Review scheme benefits, dated territory permissions, disputes, and approval workflows. |
+| **Pilot economics** | Adjust investment assumptions, explore downside sensitivity, and examine the Day-90 pilot gate. |
+| **Presentation & diagnostics** | Use Presenter Mode, search screens and invoices with **Ctrl+K**, and run the in-app System Health checks. |
+
+## System architecture
+
+The project is intentionally serverless: GitHub Pages serves static files, while the browser runs the interface and analysis. There is no project API or application server.
+
+```mermaid
+flowchart LR
+    Source["Organiser's synthetic workbook<br/>(not included in this repository)"]
+    Derived["Derived case records<br/>bundled in static HTML"]
+
+    subgraph Hosting["GitHub Pages · docs/"]
+        Home["index.html<br/>overview and case analysis"]
+        App["GranDStand_Prototype_v5.html<br/>operations workbench"]
+        Desk["Distribution_Desk_Organiser_Data.html<br/>analytics desk"]
+        Notes["Evidence and verification pages"]
+    end
+
+    subgraph Client["User's browser"]
+        UI["HTML and CSS interface"]
+        Logic["JavaScript replays,<br/>calculations and workflows"]
+        State[("IndexedDB<br/>local practice ledger")]
+        Prefs[("localStorage<br/>preferences and scenarios")]
+    end
+
+    Source -. "prepared outside this repository" .-> Derived
+    Derived --> Home
+    Derived --> App
+    Derived --> Desk
+    Home --> UI
+    App --> UI
+    Desk --> UI
+    UI <--> Logic
+    Logic --> State
+    Logic --> Prefs
+    Notes --> UI
+
+    classDef source fill:#fff4d6,stroke:#bd8b2c,color:#30240a
+    classDef hosted fill:#eaf1fb,stroke:#5b83b2,color:#14263b
+    classDef runtime fill:#e6f4ee,stroke:#398164,color:#173a2b
+    class Source,Derived source
+    class Home,App,Desk,Notes hosted
+    class UI,Logic,State,Prefs runtime
+```
+
+### Data flow and boundaries
+
+```mermaid
+flowchart TD
+    Workbook["Synthetic organiser workbook<br/>distributed separately"]
+    Records["Prepared / derived records<br/>embedded in the checked-in pages"]
+    Browser["Browser loads static pages"]
+    Analysis["Client-side analysis<br/>tables, charts, replays"]
+    Display["Results shown with source,<br/>replay, or scenario context"]
+    Input["Operator-entered practice actions"]
+    Local[("IndexedDB / localStorage<br/>this browser and device")]
+
+    Workbook --> Records --> Browser --> Analysis --> Display
+    Input --> Analysis
+    Input --> Local
+    Local --> Analysis
+```
+
+The original workbook and the Python preparation pipeline are not in this repository. Browser storage is device- and browser-specific; practice state is not sent to a project server or shared with other users. Treat outputs according to their in-app labels and method notes.
+
+## How it works
+
+The guided shortage workflow makes stock availability and each operator action explicit. Holds expire after 15 scenario minutes; the workbench records the practice transaction locally.
+
+```mermaid
+flowchart TD
+    A["Choose a retailer shortage"] --> B["Inspect invoice line and requested quantity"]
+    B --> C["Confirm donor's physical stock"]
+    C --> D["Subtract commitments and protected reserve"]
+    D --> E{"Enough available stock?"}
+    E -- "No" --> F["Review another donor or adjust the scenario"]
+    F --> C
+    E -- "Yes" --> G["Set offer quantity, travel time, and deadline"]
+    G --> H["Reserve a timed offer"]
+    H --> I{"Proceed with fulfilment?"}
+    I -- "No" --> J["Release hold or let it expire"]
+    I -- "Yes" --> K["Dispatch"]
+    K --> L["Confirm receipt and on-time status"]
+    L --> M["Review decision history and local ledger"]
+```
+
+## Technology stack
+
+| Technology | Role |
+| --- | --- |
+| HTML5 | Self-contained application and documentation pages |
+| CSS | Responsive layouts, diagrams, tables, and interface styling |
+| JavaScript | Browser-side workflows, data analysis, simulations, search, and charts |
+| IndexedDB | Local shortage reservation and practice transaction ledger |
+| `localStorage` | Browser-local preferences and selected practice scenarios |
+| Python 3 standard library | Optional local static-file server (`http.server`) |
+| GitHub Pages | Static hosting from the repository's `docs/` directory |
+
+There is no dependency manager, package installation, separate application server, or build step for running the checked-in site.
+
+## Installation & setup
+
+**Requirements:** Git, Python 3, and a current browser with JavaScript and browser storage enabled.
 
 ```bash
 git clone https://github.com/sachinu25/grandstand.git
@@ -35,27 +153,63 @@ python3 --version
 python3 -m http.server 8000 --directory docs
 ```
 
-Open <http://localhost:8000/> in your browser. The server serves `docs/index.html` by default, matching the GitHub Pages entry point. Press **Ctrl+C** in the terminal to stop it. If port 8000 is already in use, choose another port, for example:
+Open <http://localhost:8000/>. The server serves `docs/index.html` as the landing page. Stop it with **Ctrl+C**. If port `8000` is occupied, use another port:
 
 ```bash
 python3 -m http.server 8765 --directory docs
 ```
 
-Serve the files over HTTP rather than opening them with `file://`; the prototype uses browser storage for practice transactions and scenarios.
+Serve the pages over HTTP rather than opening them with `file://`; the prototype uses browser storage for practice transactions and scenarios.
 
-### Browser and storage
+## Usage guide
 
-Use a current version of Chrome, Firefox, Edge or Safari with JavaScript and browser storage enabled. The reservation and scheme ledgers use IndexedDB; preferences and some practice scenarios use local storage. This state belongs to the browser on the current device. It is not shared with other users or sent to a project server.
+1. Select **Start guided demo** to follow a retailer shortage from stock confirmation through receipt.
+2. In **Constraint Lab**, change an operating constraint and compare the resulting orders, fill, and closing stock.
+3. Use **Policy Optimiser** to distinguish training-search results from the frozen evaluation.
+4. Open **Integration Replay**, then **Scheme & Territory Triage**, to inspect upload retries and approval scenarios.
+5. Finish with **Investment Downside**, **Day-90 Pilot Gate**, and **System Health**.
 
-## Suggested walkthrough
+For a presentation, select **Presenter**. Press **Ctrl+K** to find a screen or invoice. On small screens, use the compact navigation menu.
 
-1. On the landing page, select **Start guided demo** to follow a retailer shortage from stock confirmation through receipt.
-2. Open **Constraint Lab** and adjust a constraint to compare the resulting orders, fill and closing stock.
-3. Use **Policy Optimiser** to inspect the policy search; distinguish its training results from the frozen evaluation.
-4. Open **Integration Replay** to examine queued uploads and retries, then review **Scheme & Territory Triage**.
-5. Finish with **Investment Downside**, **Day-90 Pilot Gate** and **System Health**.
+## Screenshots & demo
 
-For a shorter presentation, select **Presenter** from the prototype. Use **Ctrl+K** to find a screen or invoice. On small screens, the navigation adapts to a compact menu.
+These are screenshots captured from the actual pages in this repository. The demo links open the live GitHub Pages deployment.
+
+**Landing page and case overview**
+
+[![GranDStand landing page showing the case overview and headline data](docs/screenshots/landing-page.png)](https://sachinu25.github.io/grandstand/)
+
+**Interactive operations workbench**
+
+[![GranDStand workbench showing shortage fulfilment and browser-local practice controls](docs/screenshots/workbench-overview.png)](https://sachinu25.github.io/grandstand/GranDStand_Prototype_v5.html)
+
+More views: [analytics desk](https://sachinu25.github.io/grandstand/Distribution_Desk_Organiser_Data.html) · [evidence and provenance](https://sachinu25.github.io/grandstand/evidence-sources.html) · [build verification](https://sachinu25.github.io/grandstand/verification.html).
+
+## Performance & results
+
+The landing page reports these **case-data indicators** from the issued synthetic workbook. They describe the dataset; they are not app throughput or evidence of a real-world intervention.
+
+| Reported indicator | Value |
+| --- | ---: |
+| Retail invoice lines | 83,200 |
+| Reconciled case fill rate | 98.42% |
+| Average weekly closing stock | ₹578.97 lakh |
+| Distributors across territories | 96 across 8 territories |
+| Outlets | 1,600 |
+
+Case fill and the brief's minimum target share a percentage scale. The chart compares those two case-context values; it does **not** show an intervention effect or a production service guarantee.
+
+```mermaid
+xychart-beta
+    title "Case fill and brief minimum target"
+    x-axis ["Reported case fill", "Brief minimum"]
+    y-axis "Percent" 0 --> 100
+    bar [98.42, 97]
+```
+
+The [verification report](docs/verification.html) records release checks for version 5.1.3: 27 Python data/contrast contracts, 56 quick and 61 deep in-app health checks, and seven judge steps completed with keyboard navigation. It also records that a second reservation for the same stock was refused. The Python preparation and contract-test code is not included here, and the repository has no standalone build/test command.
+
+The four-week replay and policy comparisons have explicit limitations in the app; weekly fill can include stock received after a request, so the prototype also shows a stricter timely-fill proxy. No reproducible runtime benchmark or before/after performance study is published, so no benchmark chart is claimed here. Use the app's charts and method notes for the underlying case analyses.
 
 ## Project structure
 
@@ -64,69 +218,48 @@ grandstand/
 ├── README.md
 └── docs/
     ├── .nojekyll
-    ├── index.html                         # Landing page, results and guided walkthrough
-    ├── GranDStand_Prototype_v5.html       # Main interactive operations prototype
+    ├── index.html                           # Project overview and case analysis
+    ├── GranDStand_Prototype_v5.html         # Main interactive operations workbench
     ├── Distribution_Desk_Organiser_Data.html # Standalone case-data analytics desk
-    ├── evidence-sources.html              # Dataset and case provenance
-    └── verification.html                  # Release verification notes
+    ├── evidence-sources.html                # Case-data provenance and limitations
+    ├── verification.html                    # Recorded release verification
+    └── screenshots/
+        ├── landing-page.png                 # Screenshot of the project landing page
+        └── workbench-overview.png           # Screenshot of the live workbench UI
 ```
 
-The pages in `docs/` are the deployable application. The main prototype and analytics desk contain their own markup, styles and scripts; there is no separate application server, source-module tree or build configuration in this repository. The Python data-preparation pipeline and the organiser's original workbook are not included. GitHub Pages serves the static site from the `main` branch's `docs/` directory.
-
-## Architecture and data boundaries
-
-```text
-Organiser's synthetic workbook
-              │ derived records bundled in the pages
-              ▼
-Static HTML + CSS + JavaScript ──► browser-based views and replay engines
-                                           │
-                                           └──► IndexedDB / localStorage
-                                                practice state on this device
-```
-
-The prototype includes browser-side replay and decision workflows; it does not call a project API or connect to a sales application or distributor-management system. The original workbook is distributed by the organiser rather than stored in this repository. See [Evidence and provenance](https://sachinu25.github.io/grandstand/evidence-sources.html) for the source description and dataset fingerprint.
-
-Treat outputs according to their labels in the app: source observations, historical replays, scenarios and practice transactions are different kinds of evidence. In particular, the four-week replay is limited evidence, and weekly fill can include stock received after a retailer request; the prototype also presents a stricter timely-fill proxy. Read the in-app method notes before interpreting a result as a recommendation.
-
-## Technologies
-
-| Technology | Use |
-| --- | --- |
-| HTML5 and CSS | Static pages, responsive layouts and interface styling |
-| JavaScript | Browser-side screens, simulations, search, charts and guided workflows |
-| IndexedDB and localStorage | Local practice ledgers, preferences and scenario state |
-| Python 3 standard library | Optional local static web server (`http.server`) |
-| GitHub Pages | Hosting the static site from `docs/` |
-
-No dependency manager or third-party runtime library is required to preview the checked-in pages.
-
-## Configuration and troubleshooting
-
-There is no environment file, API key or server configuration. The main configurable inputs are exposed within the prototype's scenario and constraint screens.
-
-| Problem | What to try |
-| --- | --- |
-| The page does not load at `localhost` | Keep the `http.server` process running, check the port printed in the terminal, and use that port in the browser. If the port is occupied, restart with a different port such as `8765`. |
-| Practice state does not persist | Use a normal browser window over `http://localhost`, not `file://` or private browsing. Check that site data and JavaScript are allowed. Browser storage is device- and browser-specific. |
-| The app reports an error or a check fails | Open **System Health** in the prototype for self-check results and runtime diagnostics; reload the page and retry the affected workflow. |
-| A result is unclear | Check its source/replay/scenario label and the method and limitations notes in the relevant screen and the [evidence page](https://sachinu25.github.io/grandstand/evidence-sources.html). |
-
-## Verification
-
-The prototype includes **System Health** with quick and deep in-app checks. The repository's [verification page](https://sachinu25.github.io/grandstand/verification.html) records the release checks. This repository does not contain a package-based build or standalone test command.
+The deployable application is in `docs/`; the main prototype and analytics desk bundle their own markup, styles, JavaScript, and derived data. GitHub Pages serves the `main` branch's `docs/` directory.
 
 ## Future improvements
 
-The project materials identify these as possible next steps, not current capabilities:
+These are proposed next steps, not current capabilities:
 
-- Test a frozen policy prospectively in a matched, shadow-mode pilot, using timely service measures and a Day-90 decision gate.
-- Replace the single-device browser ledger with a server-side transaction store, authenticated operators and finance approvals.
+- Prospectively evaluate a frozen replenishment policy in a matched, shadow-mode pilot using timely service measures and a Day-90 decision gate.
+- Replace browser-local ledgers with a secure shared transaction service, authenticated operators, and finance approvals.
 - Add event-based integration with sales and distributor-management systems, including reliable request and receipt timestamps.
 - Evaluate a min-cost-flow donor allocator when per-lane and per-trip cost data are available.
 
-## Contributing
+## Troubleshooting
 
-Contributions should preserve the distinction between source data, replay results, scenarios and practice inputs. Keep data provenance and limitations visible, and do not describe the synthetic case data as live business data.
+| Problem | What to try |
+| --- | --- |
+| The page does not load on `localhost` | Keep `http.server` running, use the port printed in the terminal, and check that Python 3 is installed. |
+| Port `8000` is already in use | Start the server on another port, for example `8765`, and open that port in the browser. |
+| Practice state does not persist | Use a normal browser window over `http://localhost`, not `file://` or private browsing. Allow JavaScript and site storage; state is local to this browser and device. |
+| An in-app check fails | Open **System Health** in the prototype for quick/deep checks and runtime diagnostics, then reload and retry the affected workflow. |
+| A result is unclear | Check its source/replay/scenario label and read the method and limitations notes in the relevant screen and the [evidence page](docs/evidence-sources.html). |
 
-For a change to the prototype, preview the affected page using the local server instructions above, exercise the relevant workflow, and run **System Health**. Update the related evidence, verification or README text when behavior or claims change. There is no separate contribution or automated build process in the repository.
+## Contributors
+
+| Contributor | Role |
+| --- | --- |
+| [@sachinu25](https://github.com/sachinu25) | Project owner and maintainer |
+| [@sachinak880-cyber](https://github.com/sachinak880-cyber) | Contributor |
+
+See the [repository contributor graph](https://github.com/sachinu25/grandstand/graphs/contributors) for the full contribution history.
+
+## Evidence & responsible use
+
+GranDStand is a demonstrator built around derived records from the organiser's **synthetic** case workbook. The raw workbook is distributed separately and is not checked in. The [evidence and provenance page](docs/evidence-sources.html) records the source description and dataset fingerprint.
+
+Outputs are limited evidence, not operating recommendations. Source observations, historical replays, what-if scenarios, and practice transactions represent different evidence types. Operator roles and approvals are simulated; the prototype does not connect to a sales application, distributor-management system, or project API.
